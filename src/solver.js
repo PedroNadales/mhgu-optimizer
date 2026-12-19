@@ -100,7 +100,7 @@ export function decodeSolution(g,model,response,config,data){
   const selected=model.vars.filter(v=>(r.vars[v.name]||0)>.5&&v.meta);
   const armor=PARTS.map(part=>{const a=selected.find(v=>v.meta.type==='armor'&&v.meta.part===part)?.meta;if(!a)throw Error('Resultado incompleto');return {...a,jewels:[],slots:a.a[5],name:a.a[1],skills:a.a[6]};});
   const charm=selected.find(v=>v.meta.type==='charm').meta.c;
-  const items=[...armor,{type:'weapon',name:config.weapon[2],slots:config.weapon[6],skills:[],factor:1,jewels:[]},{type:'charm',name:charm.id==='none'?'Sin talismán':charm.id.startsWith('ideal')?'Talismán teórico':'Talismán de tu inventario',slots:charm.slots,skills:charm.skills,factor:1,jewels:[]}];
+  const items=[...armor,{type:'weapon',name:config.weapon[3],slots:config.weapon[6],skills:[],factor:1,jewels:[]},{type:'charm',name:charm.id==='none'?'Sin talismán':charm.id.startsWith('ideal')?'Talismán teórico':'Talismán de tu inventario',slots:charm.slots,skills:charm.skills,factor:1,jewels:[]}];
   const gems=selected.filter(v=>v.meta.type==='jewel').flatMap(v=>Array.from({length:Math.round(r.vars[v.name])},()=>v.meta)).sort((a,b)=>b.d[3]-a.d[3]);
   const free=x=>x.slots-sum(x.jewels,j=>j[3]);
   for(const j of gems){const item=j.f?items[1]:items.filter((_,i)=>i!==1).find(x=>free(x)>=j.d[3]);if(!item||free(item)<j.d[3])throw Error('No se pudieron distribuir las joyas');item.jewels.push(j.d);}
@@ -111,7 +111,7 @@ export function decodeSolution(g,model,response,config,data){
   for(const [id,s] of Object.entries(data.skills)){const p=totals[id]||0;const level=s.active.filter(([n])=>n>0?p>=n:n<0&&p<=n).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]))[0];if(level)activated[id]={points:level[0],name:level[1],desc:level[2],via:null};}
   for(const [id,levels] of Object.entries(data.souls))for(const [p,granted] of Object.entries(levels))if((totals[id]||0)>=+p)for(const [s,n] of granted){if((activated[s]?.points||0)>=n)continue;const level=data.skills[s]?.active.find(x=>x[0]===n);if(level)activated[s]={points:n,name:level[1],desc:level[2],via:data.skills[id]?.n};}
   const missing=config.targets.filter(t=>!t.optional&&(activated[t.id]?.points||0)<t.points);if(missing.length)throw Error('Validación de habilidades fallida');
-  return {status:r.status===g.GLP_OPT?'optimal':'feasible',mode:model.mode,charm,items,matrix,totals,activated,defense:sum(armor,x=>x.a[3][1])+(config.weapon[7]||0),baseDefense:sum(armor,x=>x.a[3][0])+(config.weapon[7]||0),freeSlots:sum(items,free),res:[0,1,2,3,4].map(i=>sum(armor,x=>x.a[4][i])),time:response.time};
+  return {status:r.status===g.GLP_OPT?'optimal':'feasible',mode:model.mode,weapon:config.weapon,weaponClass:config.weaponClass,charm,items,matrix,totals,activated,defense:sum(armor,x=>x.a[3][1])+(config.weapon[7]||0),baseDefense:sum(armor,x=>x.a[3][0])+(config.weapon[7]||0),freeSlots:sum(items,free),res:[0,1,2,3,4].map(i=>sum(armor,x=>x.a[4][i])),time:response.time};
 }
 export async function solveSet(g,data,config,mode,seconds=25){
   const model=buildModel(g,data,config,mode);

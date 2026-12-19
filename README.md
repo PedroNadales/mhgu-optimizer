@@ -1,18 +1,49 @@
 # FORGE — MHGU Set Optimizer
 
-Optimizador independiente, en español, para Monster Hunter Generations Ultimate. Desarrollado con React, Vite y GLPK (WebAssembly). No requiere servidor ni cuenta.
+[**Abrir FORGE**](https://pedronadales.github.io/mhgu-optimizer/) · [Avisos y créditos](NOTICE.md)
 
-## Uso
+FORGE es una herramienta gratuita, en español, para diseñar conjuntos de equipamiento en **Monster Hunter Generations Ultimate**. Combina armaduras, joyas y talismanes según las habilidades, el arma y las restricciones que elijas. Funciona directamente en el navegador, desde PC o móvil, sin registro.
 
-- Selecciona una de las 14 clases de armas, el arma y su nivel.
-- Añade las habilidades que deseas (obligatorias u opcionales), fija el rango y género.
-- Importa un archivo `system` descifrado de Switch en Inventario, o introduce tus talismanes manualmente.
-- Compara el conjunto calculado con tus talismanes y una búsqueda con talismanes teóricos.
-- Consulta las joyas, habilidades activas, tabla de puntos, resistencias y defensa base / máxima.
+## ¿Qué puedes hacer?
 
-## Ejecución local
+- Buscar sets para las 14 clases de armas, con más de 5.600 piezas de armadura, 242 joyas y 205 árboles de habilidades.
+- Comparar los sets que utilizan **tus propios talismanes** con combinaciones que usan talismanes teóricos.
+- Consultar el resultado con ataque, afinidad, elemento o estado, filo, defensa, resistencias y estadísticas específicas del arma. Visualizar cuánto cambia cada valor con las habilidades.
+- Simular efectos condicionales como Maza, Espíritu, Atacante constante o Plena forma sin confundirlos con las estadísticas permanentes.
+- Ver los puntos de habilidad por pieza, las joyas que debes colocar y sus descripciones.
+- Guardar y consultar tus sets en el navegador.
 
-Node.js 22 recomendado.
+## Cómo crear tu primer set
+
+1. Entra en [FORGE](https://pedronadales.github.io/mhgu-optimizer/).
+2. Selecciona la clase, el arma y su nivel.
+3. Añade las habilidades deseadas y decide cuáles son obligatorias u opcionales.
+4. Selecciona tu progreso y las restricciones de equipamiento.
+5. Pulsa **Calcular sets** y compara las pestañas **Mi inventario** y **Potencial teórico**.
+6. Revisa las estadísticas finales y la lista de piezas y joyas. Guarda el set si quieres volver a consultarlo.
+
+### Tu inventario
+
+Desde **Inventario**, importa un archivo de partida `system` descifrado de MHGU para Switch o introduce tus talismanes manualmente. Selecciona el personaje correspondiente. FORGE utiliza tus talismanes durante el cálculo; también puedes limitar la búsqueda a las armaduras que ya posees.
+
+**Tu partida no se sube a ningún servidor ni se modifica.** Los cálculos se realizan localmente en tu navegador y los datos extraídos, junto con los sets guardados, se conservan en su almacenamiento local. Borrar esos datos o cambiar de navegador elimina el acceso a esos sets.
+
+## Interpretar los resultados
+
+- **Estadísticas finales:** valores estimados con las habilidades permanentes. Las condiciones de combate son opcionales y se muestran separadas. El físico efectivo estimado no representa DPS ni daño exacto contra un monstruo.
+- **Defensa máxima:** potencial máximo de mejora de las piezas, antes de restricciones por progreso o materiales; no es necesariamente tu defensa actual.
+- **Optimización:** cumple las habilidades obligatorias, maximiza las opcionales activadas y luego prioriza la defensa máxima o las ranuras libres. La búsqueda de talismanes teóricos no es exhaustiva.
+- **Limitaciones:** Habilidad +2 y Talismán doble aún no están disponibles en el optimizador; algunas estadísticas especiales (p. ej., afinidad doble de armas caóticas, munición y modificadores específicos de ataques) no pueden modelarse por completo con la base actual. La traducción de nombres de equipo es parcial. Los filtros de rango son aproximados y la lectura de inventario se ha validado con una partida de Switch; no todos los formatos de guardado están soportados.
+
+## Ayuda a mejorar FORGE
+
+¿Has encontrado una habilidad, un valor o un nombre incorrecto? Abre una [incidencia](https://github.com/PedroNadales/mhgu-optimizer/issues). Indica el arma y nivel, las habilidades activas y qué valor aparece en tu partida. No publiques tu archivo de guardado.
+
+Consulta [NOTICE.md](NOTICE.md) para conocer las fuentes de datos y los créditos. Los iconos de equipo son recursos de Game-icons.net con licencia CC BY 3.0, no recursos extraídos del juego.
+
+## Desarrollo
+
+Código fuente con licencia GPL-3.0. React, Vite y GLPK (WebAssembly); requiere Node.js 22 recomendado.
 
 ```sh
 npm ci
@@ -21,23 +52,6 @@ npm test
 npm run build
 ```
 
-## Publicación gratuita
+La web se publica automáticamente mediante GitHub Actions y GitHub Pages.
 
-El flujo de GitHub Actions compila el sitio y lo despliega en GitHub Pages. En Settings → Pages → Build and deployment selecciona **GitHub Actions**. En Actions se puede ejecutar el flujo manualmente después de habilitar Pages.
-
-URL prevista: https://pedronadales.github.io/mhgu-optimizer/
-
-## Privacidad
-
-Los saves se analizan de solo lectura y los datos extraídos se conservan en el almacenamiento local del navegador. La partida no se envía al servidor, no se incorpora al repositorio ni se modifica. Los sets se calculan localmente con WebAssembly.
-
-## Alcance de la versión 0.1
-
-- Objetivo: cumplir todas las habilidades obligatorias, maximizar el número de opcionales activadas y luego defensa máxima o ranuras libres. No predice DPS.
-- Incluye Torso+, habilidades compuestas, límites de ranuras y penalizaciones activas. No modela Habilidad +2 ni Talismán doble.
-- La búsqueda ideal usa candidatos generados con semilla y las tablas de talismanes; el muestreo no es exhaustivo. Un resultado óptimo se refiere al modelo y candidatos evaluados, no a todas las tiradas posibles. Un resultado factible por tiempo límite no es una prueba de óptimo.
-- Los filtros de rango se basan en tablas de desbloqueo, no en la lista exacta de misiones completadas. La defensa máxima representa el potencial de subida futura. Las armas se seleccionan libremente.
-- Traducción parcial en nombres de equipo; se conserva el nombre inglés. Los filtros de inventario de joyas son experimentales; la lectura está validada con una partida Switch, no con todos los formatos de guardado de otras plataformas.
-- Los datos son factuales, derivados de proyectos comunitarios; consulta NOTICE.md.
-
-Proyecto no oficial, no afiliado con Capcom.
+FORGE es una herramienta de la comunidad, no oficial ni afiliada con Capcom. Monster Hunter Generations Ultimate y sus marcas son propiedad de sus respectivos titulares.

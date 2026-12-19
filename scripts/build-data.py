@@ -76,9 +76,12 @@ translations={'Cera Cediment':'Sedimento cerámico','Cera Strongarm':'Arma cerá
 for w in weap['classes']:
  k=w['key']; ww=json.loads((src/'weapons'/f'{k}.json').read_text())
  flattened=[]
+ extra={}
  for id,levels in ww['byId'].items():
   for a in levels:
+   if a.get('x') and set(a['x'])!={'phial'}:extra[f'{id}:{a["lv"]}']=a['x']
    flattened.append([int(id),a['lv'],translations.get(a['n'],a['n']),a['n'],a.get('raw',0),a.get('aff',0),a.get('slots',0),a.get('def',0),a.get('ele',[]),a.get('sh',[]),a.get('x',{}).get('phial',''),a.get('rar',0)])
+ if extra:write(f'extra-{k}.json',extra)
  for i in range(0,len(flattened),200):write(f'weapon-{k}-{i//200}.json',flattened[i:i+200])
 write('manifest.json',{'armor':{p: (len(x)+149)//150 for p,x in armor.items()},'classes':[{**w,'chunks':len(list(dest.glob(f"weapon-{w['key']}-*.json")))} for w in weap['classes']]})
 print('armor',sum(len(a) for a in armor.values()),'decorations',len(dec),'skills',len(skills),'files',len(list(dest.glob('*.json'))))

@@ -6,7 +6,11 @@ export async function fetchData(file){
   if(!cache.has(file))cache.set(file,fetch(import.meta.env.BASE_URL+'data/'+file+'.json').then(r=>{if(!r.ok)throw Error('No se pudo cargar '+file);return r.json();}).catch(e=>{cache.delete(file);throw e;}));
   return cache.get(file);
 }
-export async function loadWeapons(c){return (await Promise.all(Array.from({length:c.chunks},(_,i)=>fetchData('weapon-'+c.key+'-'+i)))).flat();}
+const extraClasses=new Set(['light_bowgun','heavy_bowgun','hunting_horn','bow','gunlance','insect_glaive']);
+export async function loadWeapons(c){
+  const [shards,extra]=await Promise.all([Promise.all(Array.from({length:c.chunks},(_,i)=>fetchData('weapon-'+c.key+'-'+i))),extraClasses.has(c.key)?fetchData('extra-'+c.key).catch(()=>({})):Promise.resolve({})]);
+  return shards.flat().map(w=>extra[w[0]+':'+w[1]]?[...w,extra[w[0]+':'+w[1]]]:w);
+}
 export async function loadData(){
   const [manifest,s,decorations,charms]=await Promise.all(['manifest','skills','decorations','charms'].map(fetchData));
   const armors=Object.fromEntries(await Promise.all(PARTS.map(async p=>[p,(await Promise.all(Array.from({length:manifest.armor[p]},(_,i)=>fetchData('armor-'+p+'-'+i)))).flat()])));
