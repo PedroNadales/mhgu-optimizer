@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import GLPK from 'glpk.js/node';
+import {solveSet} from '../src/solver.js';
+import {parseSave} from '../src/save.js';
+const get=f=>JSON.parse(fs.readFileSync(new URL('../public/data/'+f+'.json',import.meta.url)));
+const manifest=get('manifest'),data={...get('skills'),charms:get('charms'),decorations:get('decorations'),armors:Object.fromEntries(Object.entries(manifest.armor).map(([p,n])=>[p,Array.from({length:n},(_,i)=>get('armor-'+p+'-'+i)).flat()]))};
+const config={rank:8,village:10,gender:0,weapon:get('weapon-charge_blade-0')[0],weaponClass:'charge_blade',targets:[{id:90,points:10,optional:false},{id:18,points:10,optional:false}],preventNegative:true,inventory:{charms:[{id:'sample',skills:[[90,6]],slots:2}]},ownedArmor:false,ownedJewels:false,goal:'defense'};
+test('data has all 14 weapon classes and five armor positions',()=>{assert.equal(manifest.classes.length,14);assert.equal(Object.keys(data.armors).length,5);assert.ok(data.decorations.length>200);assert.ok(Object.keys(data.skills).length>200)});
+test('save parser rejects malformed inputs',()=>assert.throws(()=>parseSave(new ArrayBuffer(16))));
+test('owned set meets skills and jewel capacities',async()=>{const g=await GLPK();const r=await solveSet(g,data,config,'owned',10);assert.ok(r.items);for(const t of config.targets)assert.ok(r.activated[t.id].points>=t.points);for(const i of r.items)assert.ok(i.jewels.reduce((s,j)=>s+j[3],0)<=i.slots);assert.ok(['sample','none'].includes(r.charm.id));});
+test('ideal set validates target skills',async()=>{const g=await GLPK();const r=await solveSet(g,data,config,'ideal',10);assert.ok(r.items);for(const t of config.targets)assert.ok(r.activated[t.id].points>=t.points);});

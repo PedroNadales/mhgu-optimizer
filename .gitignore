@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.bak
+*.sav
+system
+system.*
+system(*)
+upload/
+.env*
