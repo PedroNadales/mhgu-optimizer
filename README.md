@@ -12,6 +12,10 @@ FORGE es una herramienta gratuita, en español, para diseñar conjuntos de equip
 - Simular efectos condicionales como Maza, Espíritu, Atacante constante o Plena forma sin confundirlos con las estadísticas permanentes.
 - Ver los puntos de habilidad por pieza, las joyas que debes colocar y sus descripciones.
 - Guardar y consultar tus sets en el navegador.
+- **Constructor manual:** equipa las piezas y joyas que quieras, elige o crea un talismán hipotético y consulta los puntos y estadísticas en directo.
+- **Calculadora de daño:** selecciona un set, monstruo y parte del cuerpo; ajusta valores de movimiento, condiciones, filo y explosiones de viales. Incluye movimientos iniciales de hacha cargada y entrada personalizada para todas las clases.
+- **Comparador:** revisa dos sets lado a lado, con diferencias de ataque, afinidad, físico efectivo, defensa, habilidades, resistencias y equipo.
+- **Planificador de farmeo:** reúne recetas, niveles de mejora del arma, joyas repetidas y fuentes de materiales. Marca piezas que ya tienes y cantidades conseguidas; el progreso se conserva localmente.
 
 ## Cómo crear tu primer set
 
@@ -27,6 +31,14 @@ FORGE es una herramienta gratuita, en español, para diseñar conjuntos de equip
 Desde **Inventario**, importa un archivo de partida `system` descifrado de MHGU para Switch o introduce tus talismanes manualmente. Selecciona el personaje correspondiente. FORGE utiliza tus talismanes durante el cálculo; también puedes limitar la búsqueda a las armaduras que ya posees.
 
 **Tu partida no se sube a ningún servidor ni se modifica.** Los cálculos se realizan localmente en tu navegador y los datos extraídos, junto con los sets guardados, se conservan en su almacenamiento local. Borrar esos datos o cambiar de navegador elimina el acceso a esos sets.
+
+## Las herramientas del taller
+
+Después de calcular o abrir un set guardado, utiliza los botones **Editar set**, **Calcular daño**, **Comparar** o **Planificar farmeo**. También están disponibles en la navegación. El constructor manual conserva tu borrador y permite guardar un equipo completo como cualquier set.
+
+En daño, el valor de movimiento es la suma de los porcentajes físicos de todos los golpes; el campo de golpes elementales cuenta los impactos que aplican elemento. Los resultados son medias estimadas, no DPS ni daño exacto. Los ataques especiales, estados alterados, ciertos estilos, munición, revestimientos y redondeos requieren un modelo más específico. La misión puede aplicar un multiplicador de defensa distinto.
+
+En farmeo, selecciona una receta directa del arma para definir por dónde empieza la cadena, marca los pasos ya fabricados y las cantidades conseguidas. Las probabilidades corresponden a cada fuente individual. Algunas recetas o fuentes pueden faltar, y las cantidades de materiales por puntos no equivalen a unidades de un objeto. Los talismanes y las mejoras de defensa de armadura no se contabilizan. La base incluye los nombres españoles disponibles; algunas partes de monstruos y condiciones conservan el inglés.
 
 ## Interpretar los resultados
 

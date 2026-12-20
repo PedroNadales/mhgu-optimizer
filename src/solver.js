@@ -1,4 +1,5 @@
 import {EMPTY_CHARM,generateCharms} from './charms.js';
+import {summarizeSet} from './set-model.js';
 export const PARTS=['head','chest','arms','waist','legs'];
 export const available=(h,v,and,rank,village)=>and?h<=rank&&v<=village:h<=rank||v<=village;
 const sum=(list,fn)=>list.reduce((v,x)=>v+fn(x),0);
@@ -104,14 +105,9 @@ export function decodeSolution(g,model,response,config,data){
   const gems=selected.filter(v=>v.meta.type==='jewel').flatMap(v=>Array.from({length:Math.round(r.vars[v.name])},()=>v.meta)).sort((a,b)=>b.d[3]-a.d[3]);
   const free=x=>x.slots-sum(x.jewels,j=>j[3]);
   for(const j of gems){const item=j.f?items[1]:items.filter((_,i)=>i!==1).find(x=>free(x)>=j.d[3]);if(!item||free(item)<j.d[3])throw Error('No se pudieron distribuir las joyas');item.jewels.push(j.d);}
-  const matrix={};
-  items.forEach((v,i)=>{for(const [s,p] of [...v.skills,...v.jewels.flatMap(j=>j[4])]){if(!p)continue;matrix[s]??=Array(7).fill(0);matrix[s][i]+=p*v.factor;}});
-  const totals=Object.fromEntries(Object.entries(matrix).map(([s,a])=>[s,sum(a,x=>x)]));
-  const activated={};
-  for(const [id,s] of Object.entries(data.skills)){const p=totals[id]||0;const level=s.active.filter(([n])=>n>0?p>=n:n<0&&p<=n).sort((a,b)=>Math.abs(b[0])-Math.abs(a[0]))[0];if(level)activated[id]={points:level[0],name:level[1],desc:level[2],via:null};}
-  for(const [id,levels] of Object.entries(data.souls))for(const [p,granted] of Object.entries(levels))if((totals[id]||0)>=+p)for(const [s,n] of granted){if((activated[s]?.points||0)>=n)continue;const level=data.skills[s]?.active.find(x=>x[0]===n);if(level)activated[s]={points:n,name:level[1],desc:level[2],via:data.skills[id]?.n};}
-  const missing=config.targets.filter(t=>!t.optional&&(activated[t.id]?.points||0)<t.points);if(missing.length)throw Error('Validación de habilidades fallida');
-  return {status:r.status===g.GLP_OPT?'optimal':'feasible',mode:model.mode,weapon:config.weapon,weaponClass:config.weaponClass,charm,items,matrix,totals,activated,defense:sum(armor,x=>x.a[3][1])+(config.weapon[7]||0),baseDefense:sum(armor,x=>x.a[3][0])+(config.weapon[7]||0),freeSlots:sum(items,free),res:[0,1,2,3,4].map(i=>sum(armor,x=>x.a[4][i])),time:response.time};
+  const result=summarizeSet({items,weapon:config.weapon,weaponClass:config.weaponClass,charm,mode:model.mode,status:r.status===g.GLP_OPT?'optimal':'feasible'},data);
+  const missing=config.targets.filter(t=>!t.optional&&(result.activated[t.id]?.points||0)<t.points);if(missing.length)throw Error('Validación de habilidades fallida');
+  return {...result,time:response.time};
 }
 export async function solveSet(g,data,config,mode,seconds=25){
   const model=buildModel(g,data,config,mode);

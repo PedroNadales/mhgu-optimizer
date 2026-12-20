@@ -31,3 +31,11 @@ Los gráficos subyacentes del juego y las marcas pertenecen a sus titulares, Cap
 - [Barlow Condensed](https://github.com/jpt/barlow) — Jeremy Tribby, SIL Open Font License 1.1.
 - [Manrope](https://github.com/sharanda/manrope) — Mikhail Sharanda y colaboradores, SIL Open Font License 1.1.
   Ambas familias se sirven localmente a través de Fontsource; sus licencias originales se incluyen en los paquetes y en `THIRD_PARTY_FONTS.txt`.
+
+## Constructor, daño y fabricación
+
+- [MHGUDB-iOS](https://github.com/JoeLago/MHGUDB-iOS), base SQLite pública `MHGUDB/Assets/databases/mhgu.db`: tablas factuales de componentes, materiales, misiones, extracción, recolección y hitzones. FORGE genera índices compactos con `scripts/build-tools-data.py`, sin imágenes ni textos narrativos. Utiliza nombres del equipo y materiales, probabilidades, cantidades, IDs y porcentajes de zonas; los cruces de equipo se hacen por nombre inglés, clase, nivel y ataque para armas, y nombre y atributos de armadura o identificador y nombre de joya. Un equipo no relacionado inequívocamente muestra receta ausente. El aviso MIT del repositorio de origen se conserva en `THIRD_PARTY_MHGUDB.txt`; esto no supone una licencia de Capcom.
+- [MHXX Charge Blade Motion Values Guide](https://www.scribd.com/document/706766577/MHXX-CB-MVs): valores numéricos de los movimientos básicos de Gremio/estándar, modificadores de viales y escudo.
+- [Damage Calculations — MHGU](https://gamefaqs.gamespot.com/boards/210509-monster-hunter-generations-ultimate/77488450): multiplicadores de afilado físico y elemental, afinidad y cálculo aproximado por zona de impacto. Las estimaciones no replican el redondeo exacto ni todos los modificadores de las clases y estilos.
+
+Los datos de recompensas indican porcentajes por hueco/nodo/extracción, no probabilidad de completar una misión ni garantía de obtención. Las rutas de arma usan el árbol de padres y recetas de fabricación directa disponible; las cantidades de materiales por puntos no son cantidades de objetos. El planificador no incluye mejora de armaduras ni generación de talismanes.
