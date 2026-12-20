@@ -1,5 +1,5 @@
 import React,{useState} from 'react';
-import {iconSources,isOfficialStatusIcon} from './icon-sources.js';
+import {iconSources,isOfficialStatusIcon,officialIconClip} from './icon-sources.js';
 function FallbackIcon({name,size,color,className,title}){
  if(name==='forge'){
   const url=`url("${import.meta.env.BASE_URL}icons/forge.png")`;
@@ -11,7 +11,7 @@ function HostedIcon({sources,...props}){
  const [attempt,setAttempt]=useState(0);
  const {name,size=24,className='',title}=props;
  if(attempt>=sources.length)return <FallbackIcon {...props}/>;
- return <span aria-hidden="true" title={title} className={'game-icon game-icon-hosted '+(isOfficialStatusIcon(name)?'game-icon-official ':'')+className} style={{width:size,height:size}}><img key={sources[attempt]} src={sources[attempt]} alt="" width={size} height={size} decoding="async" draggable={false} referrerPolicy="no-referrer" onError={()=>setAttempt(a=>a+1)}/></span>;
+ return <span aria-hidden="true" title={title} className={'game-icon game-icon-hosted '+(isOfficialStatusIcon(name)?'game-icon-official ':'')+className} style={{width:size,height:size}}><img key={sources[attempt]} src={sources[attempt]} alt="" width={size} height={size} decoding="async" draggable={false} referrerPolicy="no-referrer" style={isOfficialStatusIcon(name)?{clipPath:officialIconClip(name,attempt)}:undefined} onError={()=>setAttempt(a=>a+1)}/></span>;
 }
 export function GameIcon({name,size=24,color,className='',title,rarity}){
  const props={name,size,color,className,title};

@@ -117,7 +117,8 @@ body{background:radial-gradient(ellipse at 70% 0%,#26372c 0,transparent 55%),rep
 /* Keep icon wrappers independent from text-chip styles. Size is the visible image area. */
 .game-icon{box-sizing:border-box;padding:0!important;margin:0;flex-shrink:0;min-width:0;overflow:visible}
 .game-icon-hosted img{max-width:none;max-height:none;flex:none}
-.game-icon-official img{border-radius:4px;background:#fff;filter:none;padding:1px}
+.game-icon-official{filter:drop-shadow(0 1px 1px #0006)}
+.game-icon-official img{border-radius:0;background:transparent;filter:none;padding:0;transform:scale(1.08)}
 .game-icon-unavailable{display:inline-grid;place-items:center;opacity:.5;color:var(--muted);font-size:20px}
 .equip-row>.icon-tile,.charm-heading>.icon-tile{width:54px;height:54px}
 .weapon-emblem{width:65px;height:65px}

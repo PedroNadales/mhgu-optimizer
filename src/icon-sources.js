@@ -38,3 +38,24 @@ export function iconSources(name,rarity){
  if(Object.hasOwn(reference,name))return [referenceBase+'icons_monster_info/'+reference[name]+'.png',genDb+'res/drawable/'+elementMirrors[name]+'.png'];
  return [];
 }
+
+// CSS clip regions for the two publicly hosted versions of each status icon.
+// They only hide the surrounding opaque white canvas; the original artwork
+// stays untouched and is still requested directly from its credited source.
+const statusClips={
+ attack:[
+  'polygon(evenodd,16.5% 8%,54.5% 8%,77.5% 28.5%,77.5% 63.5%,83.5% 63.5%,83.5% 80%,66.5% 80%,66% 92%,33.5% 92%,33% 80%,16% 80%,16% 63.5%,22% 63.5%,22% 23.5%,16% 18.5%,16.5% 8%)',
+  'polygon(evenodd,17.19% 7.81%,54.69% 7.81%,71.88% 25%,75% 25%,78.12% 28.12%,78.12% 64.06%,84.38% 64.06%,84.38% 79.69%,68.75% 79.69%,67.19% 81.25%,67.19% 92.19%,32.81% 92.19%,32.81% 81.25%,31.25% 79.69%,15.62% 79.69%,15.62% 64.06%,21.88% 64.06%,21.88% 23.44%,15.62% 18.75%,17.19% 7.81%)'
+ ],
+ affinity:[
+  'polygon(evenodd,47% 4%,59.5% 4%,70% 14.5%,70% 32%,36% 32%,36% 14.5%,47% 4%,24.5% 26.5%,30.5% 26.5%,42% 38%,87.5% 38%,87.5% 52%,83% 61%,78% 66%,71.5% 69.5%,63% 71.5%,53% 72%,53% 83.5%,47.5% 83.5%,47.5% 95%,25% 95%,24.5% 83.5%,19% 83.5%,19% 66.5%,24.5% 66.5%,24.5% 26.5%,47% 4%)',
+  'polygon(evenodd,45.31% 3.12%,56.25% 3.12%,60.94% 10.94%,65.62% 12.5%,67.19% 28.12%,34.38% 28.12%,34.38% 15.62%,45.31% 3.12%,20.31% 17.19%,40.62% 37.5%,79.69% 37.5%,81.25% 39.06%,81.25% 51.56%,75% 57.81%,73.44% 62.5%,60.94% 65.62%,60.94% 67.19%,42.19% 67.19%,42.19% 68.75%,48.44% 68.75%,48.44% 84.38%,42.19% 84.38%,42.19% 95.31%,21.88% 95.31%,20.31% 84.38%,15.62% 84.38%,15.62% 70.31%,20.31% 68.75%,20.31% 17.19%,45.31% 3.12%)'
+ ],
+ defense:[
+  'polygon(evenodd,13% 6.5%,87% 6.5%,87% 69%,83.5% 72%,65.5% 93.5%,35.5% 93.5%,13% 69%,13% 6.5%)',
+  'polygon(evenodd,12.5% 6.25%,87.5% 6.25%,87.5% 70.31%,75% 81.25%,75% 84.38%,65.62% 93.75%,34.38% 93.75%,34.38% 90.62%,12.5% 68.75%,12.5% 6.25%)'
+ ]
+};
+export function officialIconClip(name,sourceIndex=0){
+ return Object.hasOwn(statusClips,name)?statusClips[name][sourceIndex]:undefined;
+}

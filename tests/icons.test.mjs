@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {iconSources} from '../src/icon-sources.js';
+import {iconSources,officialIconClip} from '../src/icon-sources.js';
 import {PARTS} from '../src/data.js';
 
 test('MHGU references cover all equipment classes and rarity variants',()=>{
@@ -19,4 +19,13 @@ test('all supported elements, statuses and jewels have an image reference',()=>{
   assert.match(iconSources(key)[0],/^https:\/\//);
  for(const key of ['attack','affinity','defense','health','stamina','sharpness','skills','slots','weapon_unknown'])assert.equal(iconSources(key).length,2);
  assert.deepEqual(iconSources('constructor'),[]);
+});
+
+test('opaque official status icons have a distinct non-rectangular clipping region for each source',()=>{
+ for(const name of ['attack','affinity','defense']){
+  const urls=iconSources(name);
+  for(let i=0;i<urls.length;i++)assert.match(officialIconClip(name,i),/^polygon\(evenodd,/);
+  assert.notEqual(officialIconClip(name,0),officialIconClip(name,1));
+ }
+ for(const name of ['charge_blade','jewel','water','charm'])assert.equal(officialIconClip(name),undefined);
 });
