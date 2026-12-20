@@ -26,3 +26,8 @@ Los gráficos subyacentes del juego y las marcas pertenecen a sus titulares, Cap
 
 - [Manual oficial de Monster Hunter Generations — cambios de estado](https://game.capcom.com/manual/MH_Gen/en-UK/page-61.html) y [Guías Nintendo](https://www.guiasnintendo.com/0a_NINTENDO_3DS/monster_hunter_generations/monster_hunter_generations_sp/cambiosestado.html): imágenes de los estados que aumentan ataque, defensa y afinidad, utilizadas como referencia visual de estas estadísticas (no son capturas del menú de estadísticas de MHGU). FORGE oculta por CSS el fondo blanco exterior de las imágenes enlazadas; los archivos originales no se modifican ni redistribuyen.
 - [MHGenDatabase](https://github.com/gatheringhallstudios/MHGenDatabase) y MHGUDB-iOS: referencias de objetos (frasco, alimento, piedra de afilar, libro y joya) para identificar las estadísticas relacionadas y como fuentes alternativas de iconos. Solo se enlazan los archivos públicos, no se redistribuyen.
+
+## Tipografía
+- [Barlow Condensed](https://github.com/jpt/barlow) — Jeremy Tribby, SIL Open Font License 1.1.
+- [Manrope](https://github.com/sharanda/manrope) — Mikhail Sharanda y colaboradores, SIL Open Font License 1.1.
+  Ambas familias se sirven localmente a través de Fontsource; sus licencias originales se incluyen en los paquetes y en `THIRD_PARTY_FONTS.txt`.
