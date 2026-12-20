@@ -15,6 +15,9 @@ FORGE es una herramienta gratuita, en español, para diseñar conjuntos de equip
 - **Constructor manual:** equipa las piezas y joyas que quieras, elige o crea un talismán hipotético y consulta los puntos y estadísticas en directo.
 - **Calculadora de daño:** selecciona un set, monstruo y parte del cuerpo; ajusta valores de movimiento, condiciones, filo y explosiones de viales. Incluye movimientos iniciales de hacha cargada y entrada personalizada para todas las clases.
 - **Comparador:** revisa dos sets lado a lado, con diferencias de ataque, afinidad, físico efectivo, defensa, habilidades, resistencias y equipo.
+- **Optimización asistida:** fija piezas, excluye armaduras o monstruos concretos y recibe propuestas de habilidades adicionales que puedes aplicar con las ranuras sobrantes.
+- **Bestiario interactivo:** consulta 129 monstruos, con zonas de impacto disponibles, materiales por rango, misiones, hábitats y estados. Abre la calculadora de daño desde una zona concreta.
+- **Árbol de armas interactivo:** explora las ramas de las 14 clases, busca evoluciones, consulta recetas y envía el nivel elegido al optimizador, constructor o planificador de farmeo.
 - **Planificador de farmeo:** reúne recetas, niveles de mejora del arma, joyas repetidas y fuentes de materiales. Marca piezas que ya tienes y cantidades conseguidas; el progreso se conserva localmente.
 
 ## Cómo crear tu primer set
@@ -39,6 +42,18 @@ Después de calcular o abrir un set guardado, utiliza los botones **Editar set**
 En daño, el valor de movimiento es la suma de los porcentajes físicos de todos los golpes; el campo de golpes elementales cuenta los impactos que aplican elemento. Los resultados son medias estimadas, no DPS ni daño exacto. Los ataques especiales, estados alterados, ciertos estilos, munición, revestimientos y redondeos requieren un modelo más específico. La misión puede aplicar un multiplicador de defensa distinto.
 
 En farmeo, selecciona una receta directa del arma para definir por dónde empieza la cadena, marca los pasos ya fabricados y las cantidades conseguidas. Las probabilidades corresponden a cada fuente individual. Algunas recetas o fuentes pueden faltar, y las cantidades de materiales por puntos no equivalen a unidades de un objeto. Los talismanes y las mejoras de defensa de armadura no se contabilizan. La base incluye los nombres españoles disponibles; algunas partes de monstruos y condiciones conservan el inglés.
+
+### Optimiza con tus propias reglas
+
+Abre **Optimización asistida** en la configuración del optimizador. Busca una pieza de cada parte para fijarla o excluirla, o fija toda la armadura de un resultado anterior. Añade monstruos que no quieras farmear. Las exclusiones por monstruo se basan en materiales específicos de caza de las recetas registradas: solo se excluye una pieza o joya si todas sus alternativas conocidas requieren alguno de esos materiales. No cambia el arma seleccionada ni garantiza cubrir todas las fuentes alternativas. Si una pieza fijada no está disponible con los demás filtros, se informa del conflicto.
+
+Las sugerencias de habilidades buscan joyas directas con las ranuras que quedaron libres, respetando rango, inventario y restricciones. No sustituyen joyas existentes ni quitan habilidades activas. Son alternativas independientes y la búsqueda es limitada, no un segundo cálculo exhaustivo.
+
+### Explora el bestiario y las armas
+
+En **Bestiario** selecciona un monstruo y cambia entre hitzones, materiales, misiones, hábitat y estados. Puedes ordenar las zonas por vulnerabilidad y enviar una zona específica a daño. Los números elementales superiores son máximos de las zonas registradas, no debilidades medias. Hay 93 monstruos con hitzones registradas; los demás mantienen las fichas y los datos disponibles sin simular zonas inexistentes.
+
+En **Armas** elige la clase, la familia o busca el nombre del arma. Pulsa cualquier nivel para consultar estadísticas y recetas; abre o cierra ramas y usa el zoom. Los niveles sin cruce inequívoco con la base de recetas se identifican como tales, sin inventar sus relaciones.
 
 ## Interpretar los resultados
 

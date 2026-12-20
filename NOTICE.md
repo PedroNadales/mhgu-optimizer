@@ -39,3 +39,9 @@ Los gráficos subyacentes del juego y las marcas pertenecen a sus titulares, Cap
 - [Damage Calculations — MHGU](https://gamefaqs.gamespot.com/boards/210509-monster-hunter-generations-ultimate/77488450): multiplicadores de afilado físico y elemental, afinidad y cálculo aproximado por zona de impacto. Las estimaciones no replican el redondeo exacto ni todos los modificadores de las clases y estilos.
 
 Los datos de recompensas indican porcentajes por hueco/nodo/extracción, no probabilidad de completar una misión ni garantía de obtención. Las rutas de arma usan el árbol de padres y recetas de fabricación directa disponible; las cantidades de materiales por puntos no son cantidades de objetos. El planificador no incluye mejora de armaduras ni generación de talismanes.
+
+
+## Bestiario, asistencia y árbol de armas
+
+- [MHGUDB-iOS](https://github.com/JoeLago/MHGUDB-iOS): tablas de monstruos, recompensas de caza, vínculos de misiones, hábitats, estados y materiales. `scripts/build-bestiary-data.py` genera los índices factuales; las hitzones y recetas reutilizan los datos de las herramientas. Los iconos individuales se referencian desde las rutas públicas del proyecto, sin redistribuirlos. La traducción es parcial.
+- Los filtros de monstruos derivan de materiales con una única fuente directa de caza registrada y sin fuente de recolección. No constituyen una prueba de exclusividad de todas las fuentes alternativas ni verifican desbloqueos de misiones. El árbol usa las relaciones padre-hijo de la base y no inventa enlaces para niveles sin correspondencia verificada.

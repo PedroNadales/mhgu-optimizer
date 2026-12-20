@@ -5,7 +5,7 @@ export const available=(h,v,and,rank,village)=>and?h<=rank&&v<=village:h<=rank||
 const sum=(list,fn)=>list.reduce((v,x)=>v+fn(x),0);
 const pts=(skills,id)=>skills.find(([s])=>s===id)?.[1]||0;
 export function buildModel(g,data,config,mode){
-  const {targets,rank,village,gender,weapon,weaponClass,preventNegative,inventory,ownedArmor,ownedJewels,goal}=config;
+  const {targets,rank,village,gender,weapon,weaponClass,preventNegative,inventory,ownedArmor,ownedJewels,goal,lockedArmor={},excludedArmor={},excludedJewels=[]}=config;
   const relevant=new Set(targets.map(t=>t.id)),providers=new Map();
   for(const [id,levels] of Object.entries(data.souls))for(const [p,granted] of Object.entries(levels)){
     const eligible=targets.filter(t=>granted.some(([s,x])=>s===t.id&&x>=t.points));
@@ -30,8 +30,9 @@ export function buildModel(g,data,config,mode){
   const blade=!['bow','light_bowgun','heavy_bowgun'].includes(weaponClass),armorGroups=[];
   const armorFilter=a=>a[7]>0&&(a[9]===2||a[9]===gender)&&available(a[10],a[11],a[12],rank,village)&&!a[6].some(([s])=>s===204||s===205);
   for(const part of PARTS){
-    const filtered=data.armors[part].filter(a=>armorFilter(a)&&(part==='head'||a[8]==='A'||(blade?a[8]==='B':a[8]==='G'))&&(!ownedArmor||inventory?.armor?.some(x=>x.part===part&&x.id===a[0])));
-    if(!filtered.length)throw Error('No hay piezas disponibles para '+part+'. Revisa rango, género e inventario.');
+    const fixed=lockedArmor[part],blocked=new Set(excludedArmor[part]||[]);
+    const filtered=data.armors[part].filter(a=>(fixed==null||a[0]===fixed)&&!blocked.has(a[0])&&armorFilter(a)&&(part==='head'||a[8]==='A'||(blade?a[8]==='B':a[8]==='G'))&&(!ownedArmor||inventory?.armor?.some(x=>x.part===part&&x.id===a[0])));
+    if(!filtered.length)throw Error(fixed!=null?'La pieza fijada en '+part+' no es compatible con los filtros de rango, sexo, arma, exclusión o inventario.':'No hay piezas disponibles para '+part+'. Revisa rango, género, exclusiones e inventario.');
     // Preserve all coefficients that can affect this search; discard exact equivalents with inferior defense.
     const distinct=new Map();
     for(const a of filtered){
@@ -62,7 +63,8 @@ export function buildModel(g,data,config,mode){
   }
   const charms=[...unique.values()].map((c,i)=>addVar('c'+i,{bin:true,scores:c.skills,obj:goal==='slots'?2000*c.slots:c.slots,meta:{type:'charm',c}}));
   row(charms.map(v=>coeff(v.name,1)),g.GLP_FX,1,1);
-  const decos=data.decorations.filter(d=>available(d[6],d[7],d[8],rank,village)&&d[3]>0&&d[3]<=3&&d[4].some(([s,p])=>tracked.has(s)&&p>0)&&(!ownedJewels||inventory?.jewels?.[d[0]]>0));
+  const jewelBlocked=new Set(excludedJewels);
+  const decos=data.decorations.filter(d=>!jewelBlocked.has(d[0])&&available(d[6],d[7],d[8],rank,village)&&d[3]>0&&d[3]<=3&&d[4].some(([s,p])=>tracked.has(s)&&p>0)&&(!ownedJewels||inventory?.jewels?.[d[0]]>0));
   const nonJ=[],chestJ=[[],[],[],[],[]];
   for(let i=0;i<decos.length;i++){
     const d=decos[i],j=[];

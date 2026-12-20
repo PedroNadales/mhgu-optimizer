@@ -78,8 +78,8 @@ function CombatToggles({result,value,onChange}){
  const conditions=getCombatConditions(result);
  return conditions.length>0&&<div className="tool-conditions"><h3>Condiciones de combate</h3>{conditions.map(c=><label className="check" key={c.id} title={c.detail}><input type="checkbox" checked={!!value[c.id]} onChange={e=>{const n={...value,[c.id]:e.target.checked};if(e.target.checked){if(c.id==='full'){n.red=n.adrenaline=n.dragonheart=false}if(['red','adrenaline','dragonheart'].includes(c.id))n.full=false;if(c.id==='cart1')n.cart2=false;if(c.id==='cart2')n.cart1=false;if(c.id==='cold')n.hot=false;if(c.id==='hot')n.cold=false;}onChange(n)}}/>{c.label}</label>)}</div>
 }
-export function DamagePage({sets,selected,setSelected,onTool,baseResult,data}){
- const [mons,setMons]=useState([]),[error,setError]=useState(''),[mon,setMon]=useState(''),[zone,setZone]=useState(0),[query,setQuery]=useState(''),[scenario,setScenario]=useState(defaultScenario),[preset,setPreset]=useState('');
+export function DamagePage({sets,selected,setSelected,onTool,baseResult,data,initialTarget}){
+ const [mons,setMons]=useState([]),[error,setError]=useState(''),[mon,setMon]=useState(initialTarget?.monster?String(initialTarget.monster):''),[zone,setZone]=useState(initialTarget?.zone||0),[query,setQuery]=useState(''),[scenario,setScenario]=useState(defaultScenario),[preset,setPreset]=useState('');
  useEffect(()=>{fetchData('damage-monsters').then(setMons).catch(e=>setError(e.message))},[]);
  const all=[...sets,...(baseResult?[{key:'base',label:'Arma seleccionada · sin armadura',result:baseResult}]:[])];
  const source=all.find(s=>s.key===selected)||all[0],r=source?.result;
