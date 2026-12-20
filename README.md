@@ -39,7 +39,7 @@ Desde **Inventario**, importa un archivo de partida `system` descifrado de MHGU 
 
 ¿Has encontrado una habilidad, un valor o un nombre incorrecto? Abre una [incidencia](https://github.com/PedroNadales/mhgu-optimizer/issues). Indica el arma y nivel, las habilidades activas y qué valor aparece en tu partida. No publiques tu archivo de guardado.
 
-Consulta [NOTICE.md](NOTICE.md) para conocer las fuentes de datos y los créditos. Los iconos de equipo son recursos de Game-icons.net con licencia CC BY 3.0, no recursos extraídos del juego.
+Consulta [NOTICE.md](NOTICE.md) para conocer las fuentes de datos y los créditos. Los iconos de armas, armaduras, talismanes, joyas y elementos utilizan referencias gráficas de MHGU alojadas por proyectos comunitarios. Los de equipamiento tienen variantes de rareza ampliadas por su fuente. Si los recursos externos no están disponibles, se muestran pictogramas locales de Game-icons.net. Se solicita únicamente la imagen genérica correspondiente al tipo y, si procede, rareza del equipo; el archivo de partida y los datos del personaje nunca se envían.
 
 ## Desarrollo
 

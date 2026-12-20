@@ -1,4 +1,6 @@
-# Game-icons.net assets
+# Local fallback — Game-icons.net assets
+
+FORGE also references externally hosted MHGU equipment, element and jewel icons. See the repository NOTICE.md for attribution, provenance and asset ownership. The files in this directory are the local pictogram fallback, not game sprites.
 
 Original icons licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/); white on transparent PNG variants. Not extracted from MHGU.
 

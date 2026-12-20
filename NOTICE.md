@@ -1,6 +1,6 @@
 # Créditos y fuentes de datos
 
-Monster Hunter Generations Ultimate pertenece a Capcom. Herramienta de la comunidad, sin afiliación ni respaldo oficial. No incorpora imágenes o música extraídas del juego.
+Monster Hunter Generations Ultimate pertenece a Capcom. Herramienta de la comunidad, sin afiliación ni respaldo oficial. No redistribuye archivos extraídos del juego; algunas imágenes de referencia se muestran desde fuentes comunitarias externas.
 
 - [ArmoredRaven17/mhgu-set-builder](https://github.com/ArmoredRaven17/mhgu-set-builder): estadísticas factuales de armaduras y armas, identificadores, tablas de habilidades y cobertura de habilidades compuestas. Su fuente original incluye MHGU Collection Tracker y Kiranico.
 - [Kiranico MHGU](https://mhgu.kiranico.com/): estadísticas de armas y tablas de talismanes; base comunitaria.
@@ -15,4 +15,11 @@ La aplicación está licenciada GPL-3.0. Las marcas y nombres de juego pertenece
 
 - [MHGU Skill Details](https://www.scribd.com/document/1013447337/MHGU-Skill-Details) y [recopilación de guías de MHGU de Pokke](https://pokke.moe/gen/fourth.html): contraste de valores numéricos de habilidades y bonificaciones condicionales. Las fórmulas se implementan en `src/stats.js`.
 - [Kiranico — Diablos Strongarm](https://mhgu.kiranico.com/weapon/98773): comprobación de los valores base de Cera Cediment.
-- [Game-icons.net](https://game-icons.net/): pictogramas de equipo de Lorc y Delapouite, licenciados bajo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); los nombres, autores y enlaces de cada recurso se detallan en [public/icons/CREDITS.md](public/icons/CREDITS.md). Se muestran como máscaras coloreadas sobre la interfaz original de FORGE, no son sprites de Capcom.
+- [Game-icons.net](https://game-icons.net/): pictogramas de equipo de Lorc y Delapouite, licenciados bajo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); los nombres, autores y enlaces de cada recurso se detallan en [public/icons/CREDITS.md](public/icons/CREDITS.md). Se muestran como máscaras coloreadas en estadísticas sin recurso equivalente y como alternativa local cuando falla la carga de referencias externas. No son sprites de Capcom.
+
+## Iconografía de MHGU (referencias externas)
+
+- [MHGU Equipment Box — ArmoredRaven17](https://github.com/ArmoredRaven17/mhgu-equipment-box): iconos de las 14 clases de armas, cinco partes de armadura y talismanes. Su [NOTICE](https://github.com/ArmoredRaven17/mhgu-equipment-box/blob/main/NOTICE.md) documenta la procedencia en Monster Hunter Wiki y las variantes ampliadas y coloreadas por rareza (adaptaciones bajo CC BY-SA 4.0 según el proyecto). FORGE enlaza dichas imágenes tal como están alojadas, sin editarlas ni incluir copias en este repositorio.
+- [MHGUDB-iOS — JoeLago](https://github.com/JoeLago/MHGUDB-iOS): referencias visuales de los elementos, estados y joyas, enlazadas directamente a sus recursos públicos.
+
+Los gráficos subyacentes del juego y las marcas pertenecen a sus titulares, Capcom entre ellos. Los créditos de los proyectos comunitarios no constituyen una licencia de Capcom. Las URLs solo indican una clase de icono y, cuando se conoce, la rareza; no contienen nombres de personajes ni datos de la partida.

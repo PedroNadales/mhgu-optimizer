@@ -101,3 +101,15 @@ body{background:radial-gradient(ellipse at 70% 0%,#26372c 0,transparent 55%),rep
 .stats-panel{scroll-margin-top:85px}
 @media(min-width:1200px){.result-ministats{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media(max-width:550px){.result-ministats{grid-template-columns:repeat(2,minmax(0,1fr))}.permanent-affinity{margin:0 8px 8px;font-size:10px}}
+
+/* Original-color, remotely hosted game-derived equipment and element references. */
+.game-icon-hosted{display:inline-flex!important;align-items:center;justify-content:center;flex:none!important;background:none!important;vertical-align:middle}
+.game-icon-hosted img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 1px 1px #0006)}
+.weapon-option-info{flex:1}
+.weapon-pop .skill-options button{justify-content:flex-start}
+.weapon-element-value,.jewel-title{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.weapon-element{flex-wrap:wrap}
+.jewel-title h3{margin:0}
+.jewel-list .game-icon{flex:none}
+.matrix-panel th .game-icon{vertical-align:middle}
+@media(max-width:550px){.equip-row .game-icon{max-width:29px;max-height:29px}.matrix-panel th .game-icon{width:18px!important;height:18px!important}}
