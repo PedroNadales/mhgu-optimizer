@@ -15,7 +15,7 @@ La aplicación está licenciada GPL-3.0. Las marcas y nombres de juego pertenece
 
 - [MHGU Skill Details](https://www.scribd.com/document/1013447337/MHGU-Skill-Details) y [recopilación de guías de MHGU de Pokke](https://pokke.moe/gen/fourth.html): contraste de valores numéricos de habilidades y bonificaciones condicionales. Las fórmulas se implementan en `src/stats.js`.
 - [Kiranico — Diablos Strongarm](https://mhgu.kiranico.com/weapon/98773): comprobación de los valores base de Cera Cediment.
-- [Game-icons.net](https://game-icons.net/): pictogramas de equipo de Lorc y Delapouite, licenciados bajo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); los nombres, autores y enlaces de cada recurso se detallan en [public/icons/CREDITS.md](public/icons/CREDITS.md). Se muestran como máscaras coloreadas en estadísticas sin recurso equivalente y como alternativa local cuando falla la carga de referencias externas. No son sprites de Capcom.
+- [Game-icons.net](https://game-icons.net/): pictogramas de equipo de Lorc y Delapouite, licenciados bajo [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/); los nombres, autores y enlaces de cada recurso se detallan en [public/icons/CREDITS.md](public/icons/CREDITS.md). Se conserva el anvil de la marca FORGE; los demás pictogramas locales son recursos históricos y ya no se presentan en las fichas del equipo. No son sprites de Capcom.
 
 ## Iconografía de MHGU (referencias externas)
 
@@ -23,3 +23,6 @@ La aplicación está licenciada GPL-3.0. Las marcas y nombres de juego pertenece
 - [MHGUDB-iOS — JoeLago](https://github.com/JoeLago/MHGUDB-iOS): referencias visuales de los elementos, estados y joyas, enlazadas directamente a sus recursos públicos.
 
 Los gráficos subyacentes del juego y las marcas pertenecen a sus titulares, Capcom entre ellos. Los créditos de los proyectos comunitarios no constituyen una licencia de Capcom. Las URLs solo indican una clase de icono y, cuando se conoce, la rareza; no contienen nombres de personajes ni datos de la partida.
+
+- [Manual oficial de Monster Hunter Generations — cambios de estado](https://game.capcom.com/manual/MH_Gen/en-UK/page-61.html) y [Guías Nintendo](https://www.guiasnintendo.com/0a_NINTENDO_3DS/monster_hunter_generations/monster_hunter_generations_sp/cambiosestado.html): imágenes de los estados que aumentan ataque, defensa y afinidad, utilizadas como referencia visual de estas estadísticas (no son capturas del menú de estadísticas de MHGU).
+- [MHGenDatabase](https://github.com/gatheringhallstudios/MHGenDatabase) y MHGUDB-iOS: referencias de objetos (frasco, alimento, piedra de afilar, libro y joya) para identificar las estadísticas relacionadas y como fuentes alternativas de iconos. Solo se enlazan los archivos públicos, no se redistribuyen.

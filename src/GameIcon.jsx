@@ -1,17 +1,17 @@
 import React,{useState} from 'react';
-import {iconSources} from './icon-sources.js';
-const available=new Set('head chest arms waist legs great_sword long_sword sword_and_shield dual_blades hammer hunting_horn lance gunlance switch_axe charge_blade insect_glaive bow light_bowgun charm fire water thunder ice dragon attack affinity defense health stamina forge'.split(' '));
+import {iconSources,isOfficialStatusIcon} from './icon-sources.js';
 function FallbackIcon({name,size,color,className,title}){
- const substitute={heavy_bowgun:'light_bowgun',jewel:'charm',poison:'dragon',blast:'fire',paralysis:'thunder',sleep:'water'};
- const key=available.has(name)?name:substitute[name]||'attack';
- const url=`url("${import.meta.env.BASE_URL}icons/${key}.png")`;
- return <span aria-hidden="true" title={title} className={'game-icon '+className} style={{width:size,height:size,backgroundColor:color||'currentColor',maskImage:url,WebkitMaskImage:url}}/>;
+ if(name==='forge'){
+  const url=`url("${import.meta.env.BASE_URL}icons/forge.png")`;
+  return <span aria-hidden="true" title={title} className={'game-icon '+className} style={{width:size,height:size,backgroundColor:color||'currentColor',maskImage:url,WebkitMaskImage:url}}/>;
+ }
+ return <span aria-hidden="true" title={title||'Icono no disponible'} className={'game-icon game-icon-unavailable '+className} style={{width:size,height:size}}>·</span>;
 }
 function HostedIcon({sources,...props}){
  const [attempt,setAttempt]=useState(0);
- const {size=24,className='',title}=props;
+ const {name,size=24,className='',title}=props;
  if(attempt>=sources.length)return <FallbackIcon {...props}/>;
- return <span aria-hidden="true" title={title} className={'game-icon game-icon-hosted '+className} style={{width:size,height:size}}><img key={sources[attempt]} src={sources[attempt]} alt="" width={size} height={size} decoding="async" referrerPolicy="no-referrer" onError={()=>setAttempt(a=>a+1)}/></span>;
+ return <span aria-hidden="true" title={title} className={'game-icon game-icon-hosted '+(isOfficialStatusIcon(name)?'game-icon-official ':'')+className} style={{width:size,height:size}}><img key={sources[attempt]} src={sources[attempt]} alt="" width={size} height={size} decoding="async" draggable={false} referrerPolicy="no-referrer" onError={()=>setAttempt(a=>a+1)}/></span>;
 }
 export function GameIcon({name,size=24,color,className='',title,rarity}){
  const props={name,size,color,className,title};

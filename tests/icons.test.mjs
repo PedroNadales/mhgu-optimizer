@@ -17,6 +17,6 @@ test('MHGU references cover all equipment classes and rarity variants',()=>{
 test('all supported elements, statuses and jewels have an image reference',()=>{
  for(const key of ['fire','water','thunder','ice','dragon','poison','blast','paralysis','sleep','jewel'])
   assert.match(iconSources(key)[0],/^https:\/\//);
- assert.deepEqual(iconSources('health'),[]);
+ for(const key of ['attack','affinity','defense','health','stamina','sharpness','skills','slots','weapon_unknown'])assert.equal(iconSources(key).length,2);
  assert.deepEqual(iconSources('constructor'),[]);
 });

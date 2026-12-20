@@ -1,6 +1,6 @@
-# Local fallback — Game-icons.net assets
+# Local brand and legacy Game-icons.net assets
 
-FORGE also references externally hosted MHGU equipment, element and jewel icons. See the repository NOTICE.md for attribution, provenance and asset ownership. The files in this directory are the local pictogram fallback, not game sprites.
+FORGE also references externally hosted MHGU equipment, element and jewel icons. See the repository NOTICE.md for attribution, provenance and asset ownership. The anvil is used for the FORGE brand; other files are legacy pictograms, not game sprites, and are no longer used as equipment or statistics fallbacks.
 
 Original icons licensed CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/); white on transparent PNG variants. Not extracted from MHGU.
 
