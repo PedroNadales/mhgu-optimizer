@@ -20,6 +20,19 @@ FORGE es una herramienta gratuita, en español, para diseñar conjuntos de equip
 - **Árbol de armas interactivo:** explora las ramas de las 14 clases, busca evoluciones, consulta recetas y envía el nivel elegido al optimizador, constructor o planificador de farmeo.
 - **Planificador de farmeo:** reúne recetas, niveles de mejora del arma, joyas repetidas y fuentes de materiales. Marca piezas que ya tienes y cantidades conseguidas; el progreso se conserva localmente.
 
+## Navegación
+
+FORGE organiza las herramientas en cuatro áreas:
+
+- **Taller:** optimizador, constructor, comparador y espacio de trabajo del set activo.
+- **Caza:** calculadora de daño y planificador de farmeo.
+- **Enciclopedia:** bestiario, armas, armaduras, habilidades, joyas y materiales.
+- **Mi cazador:** inventario y sets guardados.
+
+En móvil, la navegación principal está abajo. Abre el buscador global con la lupa o Ctrl+K en PC. Las fichas se enlazan entre sí y puedes compartir su URL. Desde un resultado, usa **Abrir espacio de trabajo** para cambiar entre estadísticas, equipo, habilidades, daño, comparación y materiales sin seleccionar de nuevo el conjunto. Las páginas visitadas mantienen su estado durante la sesión; la configuración del optimizador también se guarda localmente. Los resultados sin guardar no sobreviven a recargar la web.
+
+El botón **Compartir** genera un enlace portable con los identificadores del arma, las piezas, las joyas y los puntos/ranuras del talismán. El receptor reconstruye el set a partir de la base de datos. No incluye el nombre del personaje, identificadores del talismán de la partida, el archivo de guardado ni inventario. El talismán compartido se considera personalizado, no se afirma que el receptor lo posea.
+
 ## Cómo crear tu primer set
 
 1. Entra en [FORGE](https://pedronadales.github.io/mhgu-optimizer/).
@@ -27,7 +40,7 @@ FORGE es una herramienta gratuita, en español, para diseñar conjuntos de equip
 3. Añade las habilidades deseadas y decide cuáles son obligatorias u opcionales.
 4. Selecciona tu progreso y las restricciones de equipamiento.
 5. Pulsa **Calcular sets** y compara las pestañas **Mi inventario** y **Potencial teórico**.
-6. Revisa las estadísticas finales y la lista de piezas y joyas. Guarda el set si quieres volver a consultarlo.
+6. Revisa las estadísticas finales y abre el espacio de trabajo para ver las piezas y joyas. Guarda el set si quieres volver a consultarlo.
 
 ### Tu inventario
 
@@ -53,7 +66,9 @@ Las sugerencias de habilidades buscan joyas directas con las ranuras que quedaro
 
 En **Bestiario** selecciona un monstruo y cambia entre hitzones, materiales, misiones, hábitat y estados. Puedes ordenar las zonas por vulnerabilidad y enviar una zona específica a daño. Los números elementales superiores son máximos de las zonas registradas, no debilidades medias. Hay 93 monstruos con hitzones registradas; los demás mantienen las fichas y los datos disponibles sin simular zonas inexistentes.
 
-En **Armas** elige la clase, la familia o busca el nombre del arma. Pulsa cualquier nivel para consultar estadísticas y recetas; abre o cierra ramas y usa el zoom. Los niveles sin cruce inequívoco con la base de recetas se identifican como tales, sin inventar sus relaciones.
+En **Armas** elige la clase, la familia o busca el nombre del arma. Cada tarjeta agrupa los niveles de una misma serie; las conexiones entre tarjetas indican el nivel exacto de la evolución de origen. Pulsa un nivel para ver sus estadísticas y recetas. Los puntos verdes indican que ese nivel se puede fabricar directamente.
+
+Alterna entre **Árbol de familias** y **Ruta de fabricación**. Esta última empieza en la receta directa más próxima al nivel objetivo, permite elegir otro inicio y distingue puntos de materiales de unidades. No calcula la ruta más barata ni la más rápida en tiempo real. Por ejemplo, Cera Cediment puede partir de Cera Strongarm nivel 2 sin recorrer todas las armas anteriores. Los niveles sin cruce inequívoco se identifican como tales; sus conexiones no se inventan.
 
 ## Interpretar los resultados
 

@@ -1,4 +1,4 @@
-import React,{useMemo,useState} from 'react';
+import React,{useEffect,useMemo,useState} from 'react';
 import {Search,Pin,PinOff,X,Plus,ChevronDown,ShieldBan,Sparkles,Info,Check} from 'lucide-react';
 import {PARTS,PART_NAMES} from './data.js';
 import {armorAllowed} from './set-model.js';
@@ -12,6 +12,7 @@ function MonsterIcon({monster,size=32}){
 export {MonsterIcon};
 export function AssistPanel({data,assist,setAssist,weaponClass,gender,rank,village,inventory,ownedArmor,monsters,rules,rulesError,results,active}){
  const [open,setOpen]=useState(assist.monsters.length>0),[part,setPart]=useState('head'),[query,setQuery]=useState(''),[mq,setMq]=useState(''),[showMonster,setShowMonster]=useState(false),[showPieces,setShowPieces]=useState(false);
+ useEffect(()=>{if(assist.monsters.length||Object.keys(assist.locked).length||Object.values(assist.excluded).some(a=>a.length))setOpen(true)},[assist.monsters.length,Object.keys(assist.locked).length,Object.values(assist.excluded).reduce((n,a)=>n+a.length,0)]);
  const index=PARTS.indexOf(part);
  const block=useMemo(()=>monsterBlocks(rules,assist.monsters),[rules,assist.monsters]);
  const armor=data.armors[part].filter(a=>armorAllowed(a,part,weaponClass,gender)&&(a[12]?a[10]<=rank&&a[11]<=village:a[10]<=rank||a[11]<=village)&&(!ownedArmor||inventory.armor?.some(x=>x.part===part&&x.id===a[0])));

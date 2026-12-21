@@ -20,9 +20,9 @@ export function buildFarmSteps(r,tables){
    while(p&&!seen.has(p)&&nodes[p]){seen.add(p);chain.unshift([p,nodes[p]]);p=nodes[p][1];}
    // A direct craft route can start at any craftable ancestor. Choose nearest to target by default.
    let start=0;
-   for(let i=0;i<chain.length;i++)if(chain[i][1][2]?.Create?.length)start=i;
+   for(let i=0;i<chain.length;i++)if(Object.entries(chain[i][1][2]||{}).some(([k,v])=>k.startsWith('Create')&&v.length))start=i;
    for(let i=0;i<chain.length;i++){
-    const [wid,node]=chain[i];const recipes=node[2],mode=i===start&&recipes?.Create?.length?'Create':'Improve';
+    const [wid,node]=chain[i];const recipes=node[2],mode=i===start?(Object.entries(recipes||{}).find(([k,v])=>k.startsWith('Create')&&v.length)?.[0]||'Improve'):'Improve';
     // earlier nodes available for alternative path; selected start determined in UI.
     const options=Object.entries(recipes||{}).filter(([,v])=>v.length);
     out.push({key:'weapon-'+wid,label:node[0]||w[3],count:1,variants:options,weapon:true,defaultSkip:i<start,preferred:mode,chainIndex:i,parent:node[1]});
