@@ -66,7 +66,7 @@ Las sugerencias de habilidades buscan joyas directas con las ranuras que quedaro
 
 ### Explora el bestiario y las armas
 
-En **Bestiario** selecciona un monstruo y cambia entre hitzones, materiales, misiones, hábitat y estados. Puedes ordenar las zonas por vulnerabilidad y enviar una zona específica a daño. Los números elementales superiores son máximos de las zonas registradas, no debilidades medias. Hay 93 monstruos con hitzones registradas; los demás mantienen las fichas y los datos disponibles sin simular zonas inexistentes.
+En **Bestiario** selecciona un monstruo y cambia entre hitzones, materiales, misiones, hábitat y estados. Puedes ordenar las zonas por vulnerabilidad y enviar una zona específica a daño. Los números elementales superiores son máximos de las zonas registradas, no debilidades medias. Hay 93 monstruos con hitzones registradas; los demás mantienen las fichas y los datos disponibles sin simular zonas inexistentes. El mapa anatómico permite seleccionar el tipo de daño y la parte (incluidos estados especiales), y comparar sus vulnerabilidades por color. Hay 77 vistas públicas de referencia del monstruo y 17 monstruos con marcadores revisados visualmente; los marcadores son orientativos, no límites exactos de las hitboxes. Las imágenes se enlazan a Hunterpedia; si falta una imagen o una posición verificada, el mapa conserva los valores de la tabla sin inventarla.
 
 En **Armas** elige la clase, la familia o busca el nombre del arma. Cada tarjeta agrupa los niveles de una misma serie; las conexiones entre tarjetas indican el nivel exacto de la evolución de origen. Pulsa un nivel para ver sus estadísticas y recetas. Los puntos verdes indican que ese nivel se puede fabricar directamente.
 

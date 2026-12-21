@@ -1,0 +1,836 @@
+{
+  "1": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/rathian-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/rathian",
+    "points": {
+      "Head": [
+        30,
+        60
+      ],
+      "Neck": [
+        38,
+        52
+      ],
+      "Back": [
+        45,
+        37
+      ],
+      "Belly": [
+        48,
+        55
+      ],
+      "Tail": [
+        66,
+        25
+      ],
+      "Wings": [
+        76,
+        51
+      ],
+      "Legs": [
+        56,
+        77
+      ]
+    }
+  },
+  "2": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/rathalos-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/rathalos",
+    "points": {
+      "Head": [
+        29,
+        60
+      ],
+      "Neck": [
+        37,
+        52
+      ],
+      "Back": [
+        44,
+        37
+      ],
+      "Belly": [
+        46,
+        58
+      ],
+      "Tail": [
+        64,
+        28
+      ],
+      "Wings": [
+        75,
+        52
+      ],
+      "Legs": [
+        52,
+        80
+      ]
+    }
+  },
+  "5": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/gravios-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/gravios"
+  },
+  "7": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/diablos-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/diablos",
+    "points": {
+      "Head": [
+        31,
+        53
+      ],
+      "Neck": [
+        39,
+        48
+      ],
+      "Back": [
+        47,
+        30
+      ],
+      "Belly": [
+        47,
+        58
+      ],
+      "Wing Flaps": [
+        78,
+        45
+      ],
+      "Legs": [
+        55,
+        75
+      ],
+      "Tail": [
+        65,
+        27
+      ],
+      "Tail Tip": [
+        81,
+        20
+      ]
+    }
+  },
+  "8": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/yian-kut-ku-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/yian-kut-ku"
+  },
+  "11": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/kirin-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/kirin"
+  },
+  "12": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/lao-shan-lung-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/lao-shan-lung"
+  },
+  "13": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/fatalis-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/fatalis"
+  },
+  "14": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/velocidrome-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/velocidrome"
+  },
+  "15": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/gendrome-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/gendrome"
+  },
+  "16": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/iodrome-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/iodrome"
+  },
+  "18": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/yian-garuga-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/yian-garuga"
+  },
+  "21": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/congalala-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/congalala"
+  },
+  "22": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/blangonga-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/blangonga"
+  },
+  "23": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/rajang-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/rajang",
+    "points": {
+      "Head": [
+        25,
+        53
+      ],
+      "Front Legs": [
+        50,
+        78
+      ],
+      "Back Legs": [
+        67,
+        70
+      ],
+      "Body": [
+        47,
+        31
+      ],
+      "Tail": [
+        84,
+        10
+      ]
+    }
+  },
+  "24": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/kushala-daora-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/kushala-daora",
+    "points": {
+      "Head": [
+        24,
+        60
+      ],
+      "Neck": [
+        34,
+        52
+      ],
+      "Belly": [
+        40,
+        66
+      ],
+      "Tail": [
+        79,
+        11
+      ],
+      "Front Legs": [
+        43,
+        78
+      ],
+      "Back Legs": [
+        55,
+        81
+      ],
+      "Wings": [
+        71,
+        39
+      ]
+    }
+  },
+  "25": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/chameleos-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/chameleos"
+  },
+  "27": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/teostra-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/teostra"
+  },
+  "30": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/bulldrome-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/bulldrome"
+  },
+  "32": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/tigrex-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/tigrex",
+    "points": {
+      "Head": [
+        28,
+        66
+      ],
+      "Neck": [
+        35,
+        52
+      ],
+      "Back": [
+        45,
+        39
+      ],
+      "Belly": [
+        45,
+        59
+      ],
+      "Tail": [
+        69,
+        19
+      ],
+      "Front Legs": [
+        67,
+        62
+      ],
+      "Back Legs": [
+        56,
+        80
+      ]
+    }
+  },
+  "33": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/akantor-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/akantor"
+  },
+  "34": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/giadrome-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/giadrome"
+  },
+  "36": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/lavasioth-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/lavasioth"
+  },
+  "37": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/nargacuga-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/nargacuga",
+    "points": {
+      "Head": [
+        30,
+        65
+      ],
+      "Neck + Back": [
+        42,
+        48
+      ],
+      "Belly": [
+        48,
+        66
+      ],
+      "Wing Blades": [
+        77,
+        62
+      ],
+      "Front Legs": [
+        62,
+        65
+      ],
+      "Back Legs": [
+        57,
+        81
+      ],
+      "Tail": [
+        69,
+        27
+      ],
+      "Tail Tip": [
+        92,
+        8
+      ]
+    }
+  },
+  "38": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/ukanlos-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/ukanlos"
+  },
+  "42": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/barioth-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/barioth"
+  },
+  "43": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/deviljho-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/deviljho"
+  },
+  "44": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/barroth-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/barroth"
+  },
+  "45": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/uragaan-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/uragaan"
+  },
+  "46": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/lagiacrus-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/lagiacrus"
+  },
+  "47": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/royal-ludroth-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/royal-ludroth"
+  },
+  "49": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/agnaktor-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/agnaktor"
+  },
+  "50": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/alatreon-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/alatreon"
+  },
+  "55": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/duramboros-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/duramboros"
+  },
+  "57": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/zinogre-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/zinogre",
+    "points": {
+      "Head": [
+        12,
+        52
+      ],
+      "Body": [
+        30,
+        55
+      ],
+      "Back": [
+        35,
+        27
+      ],
+      "Front Legs": [
+        37,
+        73
+      ],
+      "Back Legs": [
+        53,
+        63
+      ],
+      "Upper Legs": [
+        41,
+        50
+      ],
+      "Tail": [
+        67,
+        21
+      ],
+      "Tail Tip": [
+        91,
+        12
+      ]
+    }
+  },
+  "58": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/amatsu-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/amatsu"
+  },
+  "60": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/arzuros-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/arzuros"
+  },
+  "61": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/lagombi-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/lagombi"
+  },
+  "62": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/volvidon-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/volvidon"
+  },
+  "63": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/brachydios-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/brachydios",
+    "points": {
+      "Horn": [
+        8,
+        40
+      ],
+      "Head": [
+        17,
+        48
+      ],
+      "Body": [
+        38,
+        37
+      ],
+      "Front Legs": [
+        40,
+        78
+      ],
+      "Back Legs": [
+        55,
+        67
+      ],
+      "Tail": [
+        66,
+        23
+      ],
+      "Tail Tip": [
+        86,
+        16
+      ]
+    }
+  },
+  "65": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/kecha-wacha-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/kecha-wacha"
+  },
+  "66": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/tetsucabra-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/tetsucabra"
+  },
+  "67": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/zamtrios-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/zamtrios"
+  },
+  "68": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/najarala-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/najarala"
+  },
+  "69": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/seltas-queen-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/seltas-queen"
+  },
+  "70": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/nerscylla-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/nerscylla"
+  },
+  "71": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/gore-magala-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/gore-magala",
+    "points": {
+      "Head": [
+        30,
+        55
+      ],
+      "Neck": [
+        39,
+        51
+      ],
+      "Torso": [
+        47,
+        57
+      ],
+      "Wing Arms": [
+        61,
+        50
+      ],
+      "Front Legs": [
+        43,
+        77
+      ],
+      "Back Legs": [
+        56,
+        70
+      ],
+      "Wings": [
+        75,
+        30
+      ]
+    }
+  },
+  "72": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/shagaru-magala-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/shagaru-magala",
+    "points": {
+      "Head": [
+        30,
+        55
+      ],
+      "Neck": [
+        39,
+        51
+      ],
+      "Torso": [
+        47,
+        57
+      ],
+      "Wing Arms": [
+        62,
+        49
+      ],
+      "Front Legs": [
+        43,
+        78
+      ],
+      "Back Legs": [
+        55,
+        69
+      ],
+      "Wings": [
+        76,
+        36
+      ],
+      "Tail": [
+        64,
+        20
+      ]
+    }
+  },
+  "76": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/seltas-queen-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/seltas"
+  },
+  "77": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/seregios-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/seregios"
+  },
+  "80": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/glavenus-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/glavenus",
+    "points": {
+      "Head": [
+        9,
+        63
+      ],
+      "Throat": [
+        18,
+        65
+      ],
+      "Dorsal Horns": [
+        32,
+        26
+      ],
+      "Torso": [
+        33,
+        55
+      ],
+      "Front Legs": [
+        21,
+        79
+      ],
+      "Back Legs": [
+        38,
+        77
+      ],
+      "Tail Base": [
+        48,
+        38
+      ],
+      "Tail": [
+        77,
+        20
+      ]
+    }
+  },
+  "81": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/astalos-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/astalos",
+    "points": {
+      "Head": [
+        24,
+        57
+      ],
+      "Belly": [
+        37,
+        59
+      ],
+      "Back": [
+        40,
+        40
+      ],
+      "Wings": [
+        71,
+        50
+      ],
+      "Legs": [
+        45,
+        82
+      ],
+      "Tail": [
+        54,
+        30
+      ],
+      "Tail Tip": [
+        71,
+        15
+      ]
+    }
+  },
+  "82": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/mizutsune-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/mizutsune",
+    "points": {
+      "Head": [
+        9,
+        69
+      ],
+      "Neck": [
+        23,
+        62
+      ],
+      "Fin": [
+        45,
+        28
+      ],
+      "Front Legs": [
+        34,
+        83
+      ],
+      "Back Legs": [
+        55,
+        69
+      ],
+      "Body": [
+        44,
+        58
+      ],
+      "Tail": [
+        80,
+        28
+      ]
+    }
+  },
+  "83": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/gammoth-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/gammoth",
+    "points": {
+      "Head": [
+        30,
+        40
+      ],
+      "Trunk": [
+        19,
+        66
+      ],
+      "Front Legs": [
+        58,
+        85
+      ],
+      "Back Legs": [
+        81,
+        70
+      ],
+      "Tail": [
+        91,
+        28
+      ],
+      "Body": [
+        64,
+        51
+      ]
+    }
+  },
+  "84": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/nakarkos-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/nakarkos"
+  },
+  "85": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/great-maccao-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/great-maccao"
+  },
+  "86": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/valstrax-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/valstrax",
+    "points": {
+      "Head": [
+        43,
+        61
+      ],
+      "Neck": [
+        46,
+        51
+      ],
+      "Body": [
+        53,
+        56
+      ],
+      "Wing Talons": [
+        92,
+        53
+      ],
+      "Wings": [
+        78,
+        61
+      ],
+      "Front Legs": [
+        51,
+        79
+      ],
+      "Back Legs": [
+        61,
+        73
+      ],
+      "Tail": [
+        73,
+        24
+      ]
+    }
+  },
+  "88": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/ahtal-ka-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/ahtal-ka"
+  },
+  "269": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/crimson-fatalis-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/crimson-fatalis"
+  },
+  "513": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/gold-rathian-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/gold-rathian"
+  },
+  "514": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/silver-rathalos-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/silver-rathalos"
+  },
+  "1025": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/dreadqueen-rathian-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/dreadqueen-rathian"
+  },
+  "1026": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/dreadking-rathalos-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/dreadking-rathalos"
+  },
+  "1031": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/bloodbath-diablos-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/bloodbath-diablos",
+    "points": {
+      "Horn": [
+        26,
+        43
+      ],
+      "Head": [
+        32,
+        55
+      ],
+      "Back": [
+        47,
+        30
+      ],
+      "Belly": [
+        46,
+        60
+      ],
+      "Wing Flaps": [
+        77,
+        45
+      ],
+      "Legs": [
+        55,
+        75
+      ],
+      "Tail": [
+        64,
+        26
+      ],
+      "Tail Tip": [
+        81,
+        19
+      ]
+    }
+  },
+  "1042": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/deadeye-yian-garuga-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/deadeye-yian-garuga"
+  },
+  "1044": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/rustrazor-ceanataur-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/rustrazor-ceanataur"
+  },
+  "1061": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/silverwind-nargacuga-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/silverwind-nargacuga"
+  },
+  "1069": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/crystalbeard-uragaan-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/crystalbeard-uragaan"
+  },
+  "1081": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/thunderlord-zinogre-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/thunderlord-zinogre"
+  },
+  "1084": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/redhelm-arzuros-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/redhelm-arzuros"
+  },
+  "1085": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/snowbaron-lagombi-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/snowbaron-lagombi"
+  },
+  "1090": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/drilltusk-tetsucabra-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/drilltusk-tetsucabra"
+  },
+  "1103": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/nightcloak-malfestio-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/nightcloak-malfestio"
+  },
+  "1105": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/boltreaver-astalos-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/boltreaver-astalos"
+  },
+  "1106": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/soulseer-mizutsune-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/soulseer-mizutsune"
+  },
+  "1107": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/elderfrost-gammoth-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/elderfrost-gammoth"
+  },
+  "1303": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/furious-rajang-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/furious-rajang"
+  }
+}
