@@ -33,6 +33,8 @@ En móvil, la navegación principal está abajo. Abre el buscador global con la 
 
 El botón **Compartir** genera un enlace portable con los identificadores del arma, las piezas, las joyas y los puntos/ranuras del talismán. El receptor reconstruye el set a partir de la base de datos. No incluye el nombre del personaje, identificadores del talismán de la partida, el archivo de guardado ni inventario. El talismán compartido se considera personalizado, no se afirma que el receptor lo posea.
 
+Los materiales muestran su tipo de icono y color registrados en la base de datos (escamas, minerales, huesos, etc.), también en las recetas, el buscador y el planificador. Los iconos son referencias externas; varios materiales comparten iconos cuando la base los registra así.
+
 ## Cómo crear tu primer set
 
 1. Entra en [FORGE](https://pedronadales.github.io/mhgu-optimizer/).
