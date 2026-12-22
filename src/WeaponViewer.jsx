@@ -78,7 +78,7 @@ function WeaponViewerContent({reference,weaponClass,w}){
  },[expanded]);
  const close=()=>{if(dialog.current?.open)dialog.current.close();setExpanded(false);expandButton.current?.focus()};
  const spinProps={reference,weaponClass,w,frame,frames,setFrame,zoom,setZoom,playing,setPlaying,status,setStatus,setFrames,attempt,retry,onReset:reset};
- const credit=<div className="weapon-spin-caption"><span>Vista de la familia · no es un modelo 3D libre</span><a href={reference.page} target="_blank" rel="noreferrer">Kiranico <ExternalLink size={12}/></a></div>;
+ const credit=<div className="weapon-spin-caption"><span>Vista de la familia · imágenes de Kiranico</span><a href={reference.page} target="_blank" rel="noreferrer">{reference.sourceLabel} <ExternalLink size={12}/></a></div>;
  return <section className="panel tool-panel weapon-viewer">
   <header className="weapon-viewer-head"><div><h3>Vista del arma</h3><span className="muted small">Rotación de 360°</span></div><button ref={expandButton} className="icon-btn" type="button" aria-label="Ampliar vista del arma" title="Ampliar vista" disabled={status!=='ready'} onClick={()=>setExpanded(true)}><Maximize2 size={18}/></button></header>
   <WeaponSpin {...spinProps}/>
