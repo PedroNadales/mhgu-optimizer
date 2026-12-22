@@ -41,3 +41,7 @@
 @media(min-width:1001px){.tree-inspector:has(.weapon-viewer:not(.weapon-viewer-missing)){margin-top:-55px}}
 @media(max-width:1000px){.weapon-spin-stage{height:275px}.weapon-spin-object{width:min(100%,255px)}.tree-layout.route-mode .tree-inspector{grid-row:1}}
 @media(max-width:420px){.weapon-viewer{padding:10px!important}.weapon-spin-stage{height:242px}.weapon-spin-object{width:min(100%,230px)}.weapon-spin-controls{gap:4px}.weapon-spin-auto{font-size:10px;padding-inline:6px}.weapon-spin-hint{font-size:10px}.weapon-dialog-content{padding:11px}}
+/* Kiranico's reference strips have white backgrounds. Blend them into a
+   neutral viewing surface without altering or re-hosting the original art. */
+.weapon-spin-stage.ready{background:radial-gradient(ellipse at 50% 43%,#edeae4 0%,#dedad2 58%,#c2bcb2 100%)}
+.weapon-spin-stage.ready .weapon-spin-object{mix-blend-mode:multiply}
