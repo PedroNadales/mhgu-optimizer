@@ -67,6 +67,14 @@
       ]
     }
   },
+  "3": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/khezu-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/khezu"
+  },
+  "4": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/basarios-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/basarios"
+  },
   "5": {
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/gravios-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/gravios"
@@ -113,6 +121,14 @@
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/yian-kut-ku-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/yian-kut-ku"
   },
+  "9": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/gypceros-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/gypceros"
+  },
+  "10": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/plesioth-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/plesioth"
+  },
   "11": {
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/kirin-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/kirin"
@@ -137,9 +153,21 @@
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/iodrome-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/iodrome"
   },
+  "17": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/cephadrome-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/cephadrome"
+  },
   "18": {
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/yian-garuga-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/yian-garuga"
+  },
+  "19": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/daimyo-hermitaur-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/daimyo-hermitaur"
+  },
+  "20": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/shogun-ceanataur-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/shogun-ceanataur"
   },
   "21": {
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/congalala-monster-hunter-generations-ultimate_hero.webp",
@@ -345,6 +373,10 @@
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/duramboros-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/duramboros"
   },
+  "56": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/nibelsnarf-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/nibelsnarf"
+  },
   "57": {
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/zinogre-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/zinogre",
@@ -530,12 +562,16 @@
     }
   },
   "76": {
-    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/seltas-queen-monster-hunter-generations-ultimate_hero.webp",
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/seltas-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/seltas"
   },
   "77": {
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/seregios-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/seregios"
+  },
+  "79": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/malfestio-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/malfestio"
   },
   "80": {
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/glavenus-monster-hunter-generations-ultimate_hero.webp",
@@ -735,6 +771,10 @@
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/silver-rathalos-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/silver-rathalos"
   },
+  "525": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/old-fatalis-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/old-fatalis"
+  },
   "1025": {
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/dreadqueen-rathian-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/dreadqueen-rathian"
@@ -785,9 +825,17 @@
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/deadeye-yian-garuga-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/deadeye-yian-garuga"
   },
+  "1043": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/stonefist-hermitaur-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/stonefist-hermitaur"
+  },
   "1044": {
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/rustrazor-ceanataur-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/rustrazor-ceanataur"
+  },
+  "1056": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/grimclaw-tigrex-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/grimclaw-tigrex"
   },
   "1061": {
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/silverwind-nargacuga-monster-hunter-generations-ultimate_hero.webp",
@@ -817,6 +865,10 @@
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/nightcloak-malfestio-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/nightcloak-malfestio"
   },
+  "1104": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/hellblade-glavenus-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/hellblade-glavenus"
+  },
   "1105": {
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/boltreaver-astalos-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/boltreaver-astalos"
@@ -832,5 +884,161 @@
   "1303": {
     "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/furious-rajang-monster-hunter-generations-ultimate_hero.webp",
     "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/furious-rajang"
+  },
+  "1323": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/savage-deviljho-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/savage-deviljho"
+  },
+  "1343": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/raging-brachydios-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/raging-brachydios"
+  },
+  "1351": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/chaotic-gore-magala-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/chaotic-gore-magala"
+  },
+  "4097": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/aptonoth-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/aptonoth"
+  },
+  "4098": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/apceros-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/apceros"
+  },
+  "4099": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/kelbi-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/kelbi"
+  },
+  "4100": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/mosswine-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/mosswine"
+  },
+  "4101": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/hornetaur-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/hornetaur"
+  },
+  "4102": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/vespoid-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/vespoid"
+  },
+  "4103": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/felyne-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/felyne"
+  },
+  "4104": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/melynx-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/melynx"
+  },
+  "4105": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/velociprey-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/velociprey"
+  },
+  "4106": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/genprey-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/genprey"
+  },
+  "4107": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/ioprey-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/ioprey"
+  },
+  "4108": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/cephalos-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/cephalos"
+  },
+  "4109": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/bullfango-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/bullfango"
+  },
+  "4110": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/popo-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/popo"
+  },
+  "4111": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/giaprey-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/giaprey"
+  },
+  "4112": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/anteka-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/anteka"
+  },
+  "4113": {
+    "url": null,
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/great-thunderbug"
+  },
+  "4115": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/remobra-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/remobra"
+  },
+  "4116": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/hermitaur-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/hermitaur"
+  },
+  "4117": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/ceanataur-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/ceanataur"
+  },
+  "4118": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/conga-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/conga"
+  },
+  "4119": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/blango-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/blango"
+  },
+  "4121": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/rhenoplos-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/rhenoplos"
+  },
+  "4122": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/bnahabra-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/bnahabra"
+  },
+  "4123": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/altaroth-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/altaroth"
+  },
+  "4130": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/jaggi-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/jaggi"
+  },
+  "4131": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/jaggia-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/jaggia"
+  },
+  "4135": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/ludroth-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/ludroth"
+  },
+  "4136": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/uroktor-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/uroktor"
+  },
+  "4137": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/slagtoth-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/slagtoth"
+  },
+  "4138": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/gargwa-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/gargwa"
+  },
+  "4140": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/zamite-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/zamite"
+  },
+  "4141": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/konchu-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/konchu"
+  },
+  "4142": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/maccao-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/maccao"
+  },
+  "4143": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/larinoth-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/larinoth"
+  },
+  "4144": {
+    "url": "https://thehunterpedia.com/images/monster-hunter-generations-ultimate/moofah-monster-hunter-generations-ultimate_hero.webp",
+    "page": "https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters/moofah"
   }
 }

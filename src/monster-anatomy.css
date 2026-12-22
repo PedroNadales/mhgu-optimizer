@@ -55,3 +55,6 @@
 .hz-table .anatomy-row-button:hover{color:var(--accent)}
 @media(max-width:1180px){.anatomy-main{grid-template-columns:1fr}.anatomy-part-list{grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr))}}
 @media(max-width:550px){.anatomy{padding:10px;gap:10px}.anatomy-metrics{gap:4px}.anatomy-metrics button{padding:4px 6px;font-size:10px;min-height:34px}.anatomy-metrics .game-icon{width:18px!important;height:18px!important}.anatomy-selection{grid-template-columns:minmax(0,1fr) auto}.anatomy-selection>.button{grid-column:1/-1;justify-content:center}.anatomy-pin{width:27px;height:27px;font-size:11px}.anatomy-part-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.anatomy-reference-only .anatomy-figure{width:100%;max-width:620px;justify-self:center}
+.anatomy-no-image .text-button{font-size:12px;white-space:nowrap}
