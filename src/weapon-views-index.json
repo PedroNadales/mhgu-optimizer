@@ -1,0 +1,478 @@
+{
+  "charge_blade": {
+    "1": {
+      "name": "Petrified Strongarm",
+      "page": "https://mhgu.kiranico.com/weapon/0bb0d",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe064_rotate.webp",
+      "frames": 60
+    },
+    "2": {
+      "name": "Obsidian Strongarm",
+      "page": "https://mhgu.kiranico.com/weapon/8996e",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe065_rotate.webp",
+      "frames": 60
+    },
+    "3": {
+      "name": "Lava's Veil",
+      "page": "https://mhgu.kiranico.com/weapon/daa85",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe080_rotate.webp",
+      "frames": 60
+    },
+    "4": {
+      "name": "Dios Strongarm",
+      "page": "https://mhgu.kiranico.com/weapon/77737",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe022_rotate.webp",
+      "frames": 60
+    },
+    "5": {
+      "name": "Demolition Blade",
+      "page": "https://mhgu.kiranico.com/weapon/bdd5a",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe042_rotate.webp",
+      "frames": 60
+    },
+    "6": {
+      "name": "Type 31 Wyvernslayer",
+      "page": "https://mhgu.kiranico.com/weapon/abb36",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe078_rotate.webp",
+      "frames": 60
+    },
+    "7": {
+      "name": "Poison Blade",
+      "page": "https://mhgu.kiranico.com/weapon/98803",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe076_rotate.webp",
+      "frames": 60
+    },
+    "8": {
+      "name": "Elite Blade",
+      "page": "https://mhgu.kiranico.com/weapon/633e6",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe001_rotate.webp",
+      "frames": 60
+    },
+    "9": {
+      "name": "Guardsqual",
+      "page": "https://mhgu.kiranico.com/weapon/ebb95",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe012_rotate.webp",
+      "frames": 60
+    },
+    "10": {
+      "name": "Serrated Glace",
+      "page": "https://mhgu.kiranico.com/weapon/3dd88",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe031_rotate.webp",
+      "frames": 60
+    },
+    "11": {
+      "name": "Blackguard",
+      "page": "https://mhgu.kiranico.com/weapon/5aa6b",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe008_rotate.webp",
+      "frames": 60
+    },
+    "12": {
+      "name": "Sentinel Blade",
+      "page": "https://mhgu.kiranico.com/weapon/0bb3d",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe009_rotate.webp",
+      "frames": 60
+    },
+    "13": {
+      "name": "K. Captain's Blade",
+      "page": "https://mhgu.kiranico.com/weapon/8995e",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe041_rotate.webp",
+      "frames": 60
+    },
+    "14": {
+      "name": "Tigrex Divide",
+      "page": "https://mhgu.kiranico.com/weapon/daae5",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe087_rotate.webp",
+      "frames": 60
+    },
+    "15": {
+      "name": "Dear Lutemis",
+      "page": "https://mhgu.kiranico.com/weapon/777b7",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe002_rotate.webp",
+      "frames": 60
+    },
+    "16": {
+      "name": "Luna Eostre",
+      "page": "https://mhgu.kiranico.com/weapon/bdd9a",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe039_rotate.webp",
+      "frames": 60
+    },
+    "17": {
+      "name": "Rogue Axe",
+      "page": "https://mhgu.kiranico.com/weapon/abbd6",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe066_rotate.webp",
+      "frames": 60
+    },
+    "18": {
+      "name": "Horror Zofar",
+      "page": "https://mhgu.kiranico.com/weapon/988b3",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe067_rotate.webp",
+      "frames": 60
+    },
+    "19": {
+      "name": "Snowy Veil",
+      "page": "https://mhgu.kiranico.com/weapon/633b6",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe074_rotate.webp",
+      "frames": 60
+    },
+    "20": {
+      "name": "Bone Blade",
+      "page": "https://mhgu.kiranico.com/weapon/ebb35",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe082_rotate.webp",
+      "frames": 60
+    },
+    "21": {
+      "name": "Poisonous Veil",
+      "page": "https://mhgu.kiranico.com/weapon/3ddb8",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe083_rotate.webp",
+      "frames": 60
+    },
+    "22": {
+      "name": "Axelion Blade",
+      "page": "https://mhgu.kiranico.com/weapon/5aabb",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe010_rotate.webp",
+      "frames": 60
+    },
+    "23": {
+      "name": "Hellsire Blade",
+      "page": "https://mhgu.kiranico.com/weapon/0bbad",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe011_rotate.webp",
+      "frames": 60
+    },
+    "24": {
+      "name": "Lagia Storm",
+      "page": "https://mhgu.kiranico.com/weapon/899be",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe079_rotate.webp",
+      "frames": 60
+    },
+    "25": {
+      "name": "Guardian Blade",
+      "page": "https://mhgu.kiranico.com/weapon/daa05",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe077_rotate.webp",
+      "frames": 60
+    },
+    "26": {
+      "name": "Schildsect",
+      "page": "https://mhgu.kiranico.com/weapon/77707",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe024_rotate.webp",
+      "frames": 60
+    },
+    "27": {
+      "name": "Dominisect",
+      "page": "https://mhgu.kiranico.com/weapon/bdd3a",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe029_rotate.webp",
+      "frames": 60
+    },
+    "28": {
+      "name": "Desertfall",
+      "page": "https://mhgu.kiranico.com/weapon/abbe6",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe075_rotate.webp",
+      "frames": 60
+    },
+    "29": {
+      "name": "Aslat Charger",
+      "page": "https://mhgu.kiranico.com/weapon/988d3",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe026_rotate.webp",
+      "frames": 60
+    },
+    "30": {
+      "name": "Seditious Blade",
+      "page": "https://mhgu.kiranico.com/weapon/63356",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe028_rotate.webp",
+      "frames": 60
+    },
+    "31": {
+      "name": "Axela Blade",
+      "page": "https://mhgu.kiranico.com/weapon/ebb85",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe071_rotate.webp",
+      "frames": 60
+    },
+    "32": {
+      "name": "Giant's Edge",
+      "page": "https://mhgu.kiranico.com/weapon/3dd68",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe072_rotate.webp",
+      "frames": 60
+    },
+    "33": {
+      "name": "Mizuniya Drill",
+      "page": "https://mhgu.kiranico.com/weapon/5aa3b",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe073_rotate.webp",
+      "frames": 60
+    },
+    "34": {
+      "name": "Scorching Demander",
+      "page": "https://mhgu.kiranico.com/weapon/0bbdd",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe068_rotate.webp",
+      "frames": 60
+    },
+    "35": {
+      "name": "Elendskraft",
+      "page": "https://mhgu.kiranico.com/weapon/8998e",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe004_rotate.webp",
+      "frames": 60
+    },
+    "36": {
+      "name": "L'Oppresseur",
+      "page": "https://mhgu.kiranico.com/weapon/daa95",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe005_rotate.webp",
+      "frames": 60
+    },
+    "37": {
+      "name": "Daora's Casca",
+      "page": "https://mhgu.kiranico.com/weapon/77797",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe020_rotate.webp",
+      "frames": 60
+    },
+    "38": {
+      "name": "Demonlord Blade",
+      "page": "https://mhgu.kiranico.com/weapon/bdd8a",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe023_rotate.webp",
+      "frames": 60
+    },
+    "39": {
+      "name": "Wicked Edge",
+      "page": "https://mhgu.kiranico.com/weapon/abb56",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe069_rotate.webp",
+      "frames": 60
+    },
+    "40": {
+      "name": "Gant Blade",
+      "page": "https://mhgu.kiranico.com/weapon/98853",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe070_rotate.webp",
+      "frames": 60
+    },
+    "41": {
+      "name": "Akantor C. Blade",
+      "page": "https://mhgu.kiranico.com/weapon/63376",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe019_rotate.webp",
+      "frames": 60
+    },
+    "42": {
+      "name": "Altostratus Blade",
+      "page": "https://mhgu.kiranico.com/weapon/ebbe5",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe081_rotate.webp",
+      "frames": 60
+    },
+    "43": {
+      "name": "Worn C. Blade",
+      "page": "https://mhgu.kiranico.com/weapon/3dde8",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe084_rotate.webp",
+      "frames": 60
+    },
+    "44": {
+      "name": "Chrono Gear",
+      "page": "https://mhgu.kiranico.com/weapon/5aa8b",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe085_rotate.webp",
+      "frames": 60
+    },
+    "45": {
+      "name": "Teostra's Striker",
+      "page": "https://mhgu.kiranico.com/weapon/0bb8d",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe017_rotate.webp",
+      "frames": 60
+    },
+    "46": {
+      "name": "Black Strongarm",
+      "page": "https://mhgu.kiranico.com/weapon/899ee",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe013_rotate.webp",
+      "frames": 60
+    },
+    "47": {
+      "name": "Pizzaxe",
+      "page": "https://mhgu.kiranico.com/weapon/dad55",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe096_rotate.webp",
+      "frames": 60
+    },
+    "48": {
+      "name": "Hero Strongarm",
+      "page": "https://mhgu.kiranico.com/weapon/778d7",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe092_rotate.webp",
+      "frames": 60
+    },
+    "49": {
+      "name": "Vaik Veil",
+      "page": "https://mhgu.kiranico.com/weapon/bdaba",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe094_rotate.webp",
+      "frames": 60
+    },
+    "50": {
+      "name": "Mandible Blade",
+      "page": "https://mhgu.kiranico.com/weapon/ab806",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe095_rotate.webp",
+      "frames": 60
+    },
+    "51": {
+      "name": "Cuddly Cat",
+      "page": "https://mhgu.kiranico.com/weapon/98763",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe093_rotate.webp",
+      "frames": 60
+    },
+    "52": {
+      "name": "Chameleos C. Blade",
+      "page": "https://mhgu.kiranico.com/weapon/638d6",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe086_rotate.webp",
+      "frames": 60
+    },
+    "53": {
+      "name": "Dear Regina",
+      "page": "https://mhgu.kiranico.com/weapon/ebd65",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe089_rotate.webp",
+      "frames": 60
+    },
+    "54": {
+      "name": "Dreaded Blade",
+      "page": "https://mhgu.kiranico.com/weapon/3d058",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe091_rotate.webp",
+      "frames": 60
+    },
+    "55": {
+      "name": "Rudra Divide",
+      "page": "https://mhgu.kiranico.com/weapon/5a0db",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe088_rotate.webp",
+      "frames": 60
+    },
+    "56": {
+      "name": "Ashen Demander",
+      "page": "https://mhgu.kiranico.com/weapon/0b65d",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe090_rotate.webp",
+      "frames": 60
+    },
+    "57": {
+      "name": "Charge Fox",
+      "page": "https://mhgu.kiranico.com/weapon/8970e",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe063_rotate.webp",
+      "frames": 60
+    },
+    "58": {
+      "name": "Legendary Anchor J",
+      "page": "https://mhgu.kiranico.com/weapon/dada5",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe016_rotate.webp",
+      "frames": 60
+    },
+    "60": {
+      "name": "Gold Edge",
+      "page": "https://mhgu.kiranico.com/weapon/bdada",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe098_rotate.webp",
+      "frames": 60
+    },
+    "61": {
+      "name": "Silverwing Edge",
+      "page": "https://mhgu.kiranico.com/weapon/ab8b6",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe097_rotate.webp",
+      "frames": 60
+    },
+    "62": {
+      "name": "Axebolt Edge",
+      "page": "https://mhgu.kiranico.com/weapon/98783",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe099_rotate.webp",
+      "frames": 60
+    },
+    "63": {
+      "name": "Fugitive Hours",
+      "page": "https://mhgu.kiranico.com/weapon/63836",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe100_rotate.webp",
+      "frames": 60
+    },
+    "64": {
+      "name": "Elderfrost Edge",
+      "page": "https://mhgu.kiranico.com/weapon/ebdb5",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe101_rotate.webp",
+      "frames": 60
+    },
+    "65": {
+      "name": "Massacre Strongarm",
+      "page": "https://mhgu.kiranico.com/weapon/3d0d8",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe102_rotate.webp",
+      "frames": 60
+    },
+    "66": {
+      "name": "Razor Slasher",
+      "page": "https://mhgu.kiranico.com/weapon/5a0ab",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe103_rotate.webp",
+      "frames": 60
+    },
+    "67": {
+      "name": "Cloaked Edge",
+      "page": "https://mhgu.kiranico.com/weapon/0b6bd",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe104_rotate.webp",
+      "frames": 60
+    },
+    "68": {
+      "name": "Vermilion Veil",
+      "page": "https://mhgu.kiranico.com/weapon/8979e",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe105_rotate.webp",
+      "frames": 60
+    },
+    "69": {
+      "name": "Ruiner Reaver",
+      "page": "https://mhgu.kiranico.com/weapon/dadd5",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe014_rotate.webp",
+      "frames": 60
+    },
+    "70": {
+      "name": "Fatalis Mien",
+      "page": "https://mhgu.kiranico.com/weapon/77887",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe037_rotate.webp",
+      "frames": 60
+    },
+    "71": {
+      "name": "Lightbreak C. Blade",
+      "page": "https://mhgu.kiranico.com/weapon/bdaaa",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe032_rotate.webp",
+      "frames": 60
+    },
+    "72": {
+      "name": "Elends/Essor",
+      "page": "https://mhgu.kiranico.com/weapon/ab886",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe030_rotate.webp",
+      "frames": 60
+    },
+    "73": {
+      "name": "Diablos Strongarm",
+      "page": "https://mhgu.kiranico.com/weapon/98773",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe025_rotate.webp",
+      "frames": 60
+    },
+    "74": {
+      "name": "Barroth Anchor",
+      "page": "https://mhgu.kiranico.com/weapon/9877a",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe106_rotate.webp",
+      "frames": 60
+    },
+    "75": {
+      "name": "Arachnoscale",
+      "page": "https://mhgu.kiranico.com/weapon/63880",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe021_rotate.webp",
+      "frames": 60
+    },
+    "76": {
+      "name": "Alatreon Edge",
+      "page": "https://mhgu.kiranico.com/weapon/ebdd9",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe107_rotate.webp",
+      "frames": 60
+    },
+    "77": {
+      "name": "Blossomauler",
+      "page": "https://mhgu.kiranico.com/weapon/3d00b",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe040_rotate.webp",
+      "frames": 60
+    },
+    "78": {
+      "name": "Research Blade",
+      "page": "https://mhgu.kiranico.com/weapon/5a003",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe108_rotate.webp",
+      "frames": 60
+    },
+    "79": {
+      "name": "Chili Axe",
+      "page": "https://mhgu.kiranico.com/weapon/0b668",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe109_rotate.webp",
+      "frames": 60
+    },
+    "80": {
+      "name": "Elder Strongarm",
+      "page": "https://mhgu.kiranico.com/weapon/897d0",
+      "url": "https://cdn.kiranico.net/file/kiranico/mhgu-web/images/rotate/gaxe110_rotate.webp",
+      "frames": 60
+    }
+  }
+}

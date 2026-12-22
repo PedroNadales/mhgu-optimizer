@@ -1,0 +1,43 @@
+.tree-inspector{display:grid;gap:12px;align-self:start;min-width:0}
+.weapon-viewer{min-width:0;display:grid;gap:9px;padding:13px!important}
+.weapon-viewer-head{display:flex;justify-content:space-between;align-items:center;gap:8px;min-width:0}
+.weapon-viewer-head h3,.weapon-viewer-head h2{margin:0 0 3px;line-height:1.15;overflow-wrap:anywhere}
+.weapon-viewer-head h3{font-size:18px}
+.weapon-viewer-head .icon-btn,.weapon-spin-controls .icon-btn,.weapon-spin-angle .icon-btn{display:grid;place-items:center;flex:none;width:36px;height:36px;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+.weapon-viewer-head .icon-btn:not(:disabled):hover,.weapon-spin-controls .icon-btn:not(:disabled):hover,.weapon-spin-angle .icon-btn:hover{color:var(--accent);border-color:var(--accent)}
+.weapon-spin-stage{position:relative;display:grid;place-items:center;width:100%;height:clamp(210px,22vw,270px);overflow:hidden;isolation:isolate;border:1px solid var(--line);border-radius:9px;background:radial-gradient(ellipse at 50% 45%,#76655248,transparent 65%),radial-gradient(circle at 50% 50%,#a7957814 1px,transparent 1px) 0 0/19px 19px,var(--surface);user-select:none;touch-action:pan-y}
+.weapon-spin-stage.ready{cursor:grab}
+.weapon-spin-stage.ready:active{cursor:grabbing}
+.weapon-spin-stage:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.weapon-spin-object{position:relative;width:min(100%,255px,clamp(210px,22vw,270px));aspect-ratio:1;overflow:hidden;transform-origin:center;pointer-events:none}
+.weapon-spin-strip{position:absolute;left:0;display:block;width:100%;height:auto;max-width:none;max-height:none;pointer-events:none}
+.weapon-spin-hint{position:absolute;bottom:7px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:var(--surface);color:var(--muted);font-size:10px;white-space:nowrap;pointer-events:none}
+.weapon-spin-message{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:20px;text-align:center;color:var(--muted);font-size:12px}
+.weapon-spin-angle{display:grid;grid-template-columns:32px minmax(0,1fr) 32px 38px;align-items:center;gap:6px}
+.weapon-spin-angle .icon-btn{width:32px;height:32px}
+.weapon-spin-angle input{width:100%;min-width:0;margin:0;accent-color:var(--accent);cursor:pointer}
+.weapon-spin-angle output{text-align:right;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.weapon-spin-controls{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.weapon-spin-auto{display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:1;min-height:36px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);font-size:11px;color:var(--text);white-space:nowrap}
+.weapon-spin-auto.active,.weapon-spin-auto:hover{border-color:var(--accent);color:var(--accent)}
+.weapon-spin-zoom{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums}
+.weapon-spin-zoom>span{min-width:29px;text-align:center}
+.weapon-spin-zoom .icon-btn{width:32px}
+.weapon-spin-controls .icon-btn:disabled,.weapon-viewer-head .icon-btn:disabled{opacity:.42;cursor:not-allowed}
+.weapon-spin-caption{display:flex;gap:6px;justify-content:space-between;align-items:center;flex-wrap:wrap;line-height:1.4;color:var(--muted);font-size:10px}
+.weapon-spin-caption a{color:var(--accent);display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.weapon-viewer-missing{display:flex;gap:10px;align-items:center;color:var(--muted)}
+.weapon-viewer-missing h3{margin:0 0 4px;color:var(--text);font-size:15px}
+.weapon-viewer-missing p{margin:0}
+.weapon-viewer-missing>svg{flex:none}
+.weapon-viewer-dialog{box-sizing:border-box;width:min(680px,calc(100vw - 24px));max-width:100%;max-height:calc(100dvh - 24px);padding:0;overflow:auto;border:1px solid var(--line-bright);border-radius:14px;color:var(--text);background:var(--panel);box-shadow:0 24px 85px #000b}
+.weapon-viewer-dialog::backdrop{background:#08090ccc;backdrop-filter:blur(4px)}
+.weapon-dialog-content{display:grid;gap:13px;padding:17px}
+.weapon-dialog-content .weapon-spin-stage{height:min(61dvh,500px);min-height:220px}
+.weapon-dialog-content .weapon-spin-object{width:min(100%,450px,57dvh)}
+.weapon-dialog-content .weapon-spin-hint{bottom:12px}
+.weapon-dialog-content .weapon-spin-controls{justify-content:flex-end}
+.weapon-dialog-content .weapon-spin-auto{flex:0 1 auto;padding-inline:12px}
+@media(min-width:1001px){.tree-inspector:has(.weapon-viewer:not(.weapon-viewer-missing)){margin-top:-55px}}
+@media(max-width:1000px){.weapon-spin-stage{height:275px}.weapon-spin-object{width:min(100%,255px)}.tree-layout.route-mode .tree-inspector{grid-row:1}}
+@media(max-width:420px){.weapon-viewer{padding:10px!important}.weapon-spin-stage{height:242px}.weapon-spin-object{width:min(100%,230px)}.weapon-spin-controls{gap:4px}.weapon-spin-auto{font-size:10px;padding-inline:6px}.weapon-spin-hint{font-size:10px}.weapon-dialog-content{padding:11px}}

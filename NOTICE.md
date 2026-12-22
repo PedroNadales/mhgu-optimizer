@@ -56,3 +56,7 @@ La vista de familias agrupa niveles por identificador de serie y mantiene el niv
 ## Referencias visuales anatómicas
 
 - [Hunterpedia — MHGU](https://thehunterpedia.com/monster-hunter-generations-ultimate/monsters): FORGE enlaza directamente las vistas públicas de referencia de cada monstruo, sin copiar, extraer ni redistribuir modelos o imágenes. El índice `src/monster-anatomy-index.json` registra las URL comprobadas y las coordenadas de puntos de referencia revisados visualmente por FORGE. Los puntos no representan límites de colisión, y no se generan para zonas no verificadas. Los datos de daño siguen procediendo de MHGUDB. El acceso a las imágenes depende del servicio externo. Los diseños de los monstruos pertenecen a sus titulares.
+
+## Vistas rotatorias de armas
+
+- [Kiranico — Charge Blade](https://mhgu.kiranico.com/chargeblade): FORGE referencia las vistas rotatorias publicadas en las fichas de 79 familias de hachas cargadas. El índice `src/weapon-views-index.json` enlaza por identificador de clase y familia: cada URL se comprobó en la ficha correspondiente. Las imágenes se sirven directamente desde el proveedor externo; no se copian ni se redistribuyen archivos de los diseños del juego. El visor muestra fotogramas de una tira vertical, no geometría 3D ni modelos extraídos. La clase y el nivel seleccionados conservan sus estadísticas originales; no se crea una referencia para el arma interna DUMMY. La disponibilidad depende de Kiranico y sus límites de servicio. Los diseños pertenecen a sus titulares.

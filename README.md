@@ -17,7 +17,7 @@ FORGE es una herramienta gratuita, en español, para diseñar conjuntos de equip
 - **Comparador:** revisa dos sets lado a lado, con diferencias de ataque, afinidad, físico efectivo, defensa, habilidades, resistencias y equipo.
 - **Optimización asistida:** fija piezas, excluye armaduras o monstruos concretos y recibe propuestas de habilidades adicionales que puedes aplicar con las ranuras sobrantes.
 - **Bestiario interactivo:** consulta 129 monstruos, con zonas de impacto disponibles, materiales por rango, misiones, hábitats y estados. Abre la calculadora de daño desde una zona concreta.
-- **Árbol de armas interactivo:** explora las ramas de las 14 clases, busca evoluciones, consulta recetas y envía el nivel elegido al optimizador, constructor o planificador de farmeo.
+- **Árbol de armas interactivo:** explora las ramas de las 14 clases, busca evoluciones, consulta recetas y envía el nivel elegido al optimizador, constructor o planificador de farmeo. Las 79 familias de hachas cargadas tienen un visor rotatorio de referencia de Kiranico (528 niveles con imagen asignada): arrastra, usa las flechas o activa el giro automático, acerca el arma y amplía el visor. El resto de clases todavía no está catalogado visualmente.
 - **Planificador de farmeo:** reúne recetas, niveles de mejora del arma, joyas repetidas y fuentes de materiales. Marca piezas que ya tienes y cantidades conseguidas; el progreso se conserva localmente.
 
 ## Navegación
