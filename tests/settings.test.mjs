@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {DEFAULT_PREFERENCES,normalizePreferences,applyPreferences} from '../src/preferences.js';
-import {setLanguage,translate} from '../src/i18n.js';
+import {setLanguage,translate,bilingualText} from '../src/i18n.js';
 import {registerData} from '../src/locale-data.js';
 import {makeBackup,validateBackup,restoreBackup,backupSummary,BACKUP_KEYS} from '../src/backup.js';
 import {auditTables,sampleImages,inspectImages,unpackWeaponStat} from '../src/audit.js';
@@ -23,7 +23,7 @@ test('locale changes labels and catalog names but not canonical weapon data',asy
  setLanguage('en');assert.equal(translate('Construye tu mejor set'),'Build your best set');assert.equal(translate('Sedimento cerámico'),'Cera Cediment');
  assert.equal(translate('Sedimento cerámico 5'),'Cera Cediment 5');assert.equal(translate('Ranuras libres'),'Free slots');assert.equal(translate('Ajustes de FORGE'),'FORGE settings');
  assert.match(translate('Aumenta la afinidad en un 30%.'),/affinity/i);assert.equal(w[2],'Sedimento cerámico');assert.equal(translate('charge_blade'),'charge_blade');
- setLanguage('es');assert.equal(translate('Ranuras libres'),'Ranuras libres');assert.equal(translate('Sedimento cerámico'),'Sedimento cerámico');
+ setLanguage('es');assert.equal(translate('Ranuras libres'),'Ranuras libres');assert.equal(translate('Sedimento cerámico'),'Sedimento cerámico');assert.match(bilingualText('Sedimento cerámico'),/Cera Cediment/);assert.match(bilingualText('Ojo crítico +3'),/Critical Eye/);
 });
 test('backup round trips a real shared set, charms, settings and farming without touching other data',async()=>{
  const s=storage(),result=await decodeSet(token,data,load);

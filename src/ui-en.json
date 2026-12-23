@@ -903,5 +903,12 @@
   "Todas las incidencias": "All issues",
   "Traducción ausente": "Missing translation",
   "Un fallo de carga puede deberse a la conexión o a límites del proveedor, no necesariamente a un enlace roto.": "A loading failure may be caused by connectivity or provider limits, not necessarily a broken link.",
-  "Zona": "Area"
+  "Zona": "Area",
+  "fijadas": "pinned",
+  "excluidas": "excluded",
+  "monstruos": "monsters",
+  "resultados": "results",
+  "correctas": "successful",
+  "imágenes por comprobar": "images to check",
+  "niveles comparados con referencia": "levels compared with reference"
 }
