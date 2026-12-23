@@ -1,3 +1,4 @@
+import {localizedElement} from './localized-element.jsx';
 import React,{useEffect,useMemo,useState} from 'react';
 import {Search,Pin,PinOff,X,Plus,ChevronDown,ShieldBan,Sparkles,Info,Check} from 'lucide-react';
 import {PARTS,PART_NAMES} from './data.js';

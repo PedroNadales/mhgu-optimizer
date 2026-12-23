@@ -1,3 +1,4 @@
+import {localizedElement} from './localized-element.jsx';
 import React,{useEffect,useRef,useState} from 'react';
 import {Rotate3D,RotateCcw,Play,Pause,Plus,Minus,Maximize2,X,ExternalLink,ImageOff,ChevronLeft,ChevronRight} from 'lucide-react';
 import {GameIcon} from './GameIcon.jsx';

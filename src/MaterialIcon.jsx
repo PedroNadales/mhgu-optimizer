@@ -1,3 +1,4 @@
+import {localizedElement} from './localized-element.jsx';
 import React,{useState} from 'react';
 import {materialIconData} from './material-icons.js';
 import './material-icons.css';

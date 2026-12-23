@@ -1,9 +1,10 @@
+import {registerData} from './locale-data.js';
 export const PARTS=['head','chest','arms','waist','legs'];
 export const PART_NAMES=['Cabeza','Pecho','Brazos','Cintura','Piernas'];
 export const CLASSES=['Gran espada','Espada larga','Espada y escudo','Espadas dobles','Martillo','Cornamusa','Lanza','Lanza pistola','Hacha espada','Hacha cargada','Glaive insecto','Arco','Ballesta ligera','Ballesta pesada'];
 const cache=new Map();
 export async function fetchData(file){
-  if(!cache.has(file))cache.set(file,fetch(import.meta.env.BASE_URL+'data/'+file+'.json').then(r=>{if(!r.ok)throw Error('No se pudo cargar '+file);return r.json();}).catch(e=>{cache.delete(file);throw e;}));
+  if(!cache.has(file))cache.set(file,fetch(import.meta.env.BASE_URL+'data/'+file+'.json').then(r=>{if(!r.ok)throw Error('No se pudo cargar '+file);return r.json().then(data=>registerData(file,data));}).catch(e=>{cache.delete(file);throw e;}));
   return cache.get(file);
 }
 const extraClasses=new Set(['light_bowgun','heavy_bowgun','hunting_horn','bow','gunlance','insect_glaive']);

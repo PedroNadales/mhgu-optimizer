@@ -85,6 +85,14 @@ Alterna entre **Árbol de familias** y **Ruta de fabricación**. Esta última em
 
 Consulta [NOTICE.md](NOTICE.md) para conocer las fuentes de datos y los créditos. Los iconos de armas, armaduras, talismanes, joyas y elementos utilizan referencias gráficas de MHGU alojadas por proyectos comunitarios. Los de equipamiento tienen variantes de rareza ampliadas por su fuente. Las estadísticas emplean referencias del manual de Monster Hunter Generations y objetos de MHGU. Si un icono externo no está disponible, se prueba una fuente alternativa; de fallar ambas se mantiene el texto de la interfaz sin sustituir el icono por un dibujo distinto. Se solicita únicamente la imagen genérica correspondiente al tipo y, si procede, rareza del equipo; el archivo de partida y los datos del personaje nunca se envían.
 
+## Ajustes, idiomas y copias de seguridad
+
+Abre los **Ajustes de FORGE** desde el icono de la esquina superior derecha.
+
+- **Apariencia:** español e inglés, cuatro temas oscuros, densidad de interfaz y reducción de animaciones. Se guardan en este navegador. Los datos sin traducción confirmada mantienen su texto original.
+- **Copias de seguridad:** descarga un JSON con tus sets guardados, talismanes, personajes importados, borrador manual, restricciones, progreso de farmeo y preferencias. Para restaurarlo, selecciona el archivo, revisa el resumen y confirma la sustitución. La copia no incluye el archivo de partida original y nunca se envía al servidor.
+- **Auditoría:** revisa estadísticas, identificadores, recetas, traducciones y referencias visuales. Se pueden probar imágenes externas por muestra o grupo, sin cargar todo el catálogo automáticamente. Los nombres iguales en ambos idiomas se señalan para revisión, no como errores. El contraste numérico de armas se basa en una instantánea de la fuente original.
+
 ## Desarrollo
 
 Código fuente con licencia GPL-3.0. React, Vite y GLPK (WebAssembly); requiere Node.js 22 recomendado.

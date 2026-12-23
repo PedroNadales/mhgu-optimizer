@@ -1,3 +1,4 @@
+import {localizedElement} from './localized-element.jsx';
 import React,{useEffect,useMemo,useState} from 'react';
 import {Calculator,ExternalLink,MapPin,ImageOff} from 'lucide-react';
 import {GameIcon} from './GameIcon.jsx';

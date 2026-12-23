@@ -25,7 +25,7 @@ const elementMirrors={fire:'element_fire',water:'element_water',thunder:'element
 export const isOfficialStatusIcon=name=>Object.hasOwn(official,name);
 export function iconSources(name,rarity){
  if(Object.hasOwn(equipment,name)){
-  const r=Number(rarity);
+  const r=rarity==='X'?11:Number(rarity);
   const suffix=r===11?'_rX':Number.isInteger(r)&&r>=1&&r<=10?'_r'+r:'';
   const file='icon_'+equipment[name]+suffix+'.png';
   return [equipmentBase+file,equipmentMirror+file];

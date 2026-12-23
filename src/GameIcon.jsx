@@ -1,3 +1,4 @@
+import {localizedElement} from './localized-element.jsx';
 import React,{useState} from 'react';
 import {iconSources,isOfficialStatusIcon,officialIconClip} from './icon-sources.js';
 function FallbackIcon({name,size,color,className,title}){
@@ -22,4 +23,4 @@ export const ELEMENT_COLORS={Fire:'#ed9864',Water:'#63b3df',Thunder:'#ead168',Ic
 export const ELEMENT_NAMES={Fire:'Fuego',Water:'Agua',Thunder:'Rayo',Ice:'Hielo',Dragon:'Dragón',Poison:'Veneno',Blast:'Nitro',Paralysis:'Parálisis',Sleep:'Sueño',Exhaust:'Fatiga'};
 export const elementIcon=e=>({Fire:'fire',Water:'water',Thunder:'thunder',Ice:'ice',Dragon:'dragon',Poison:'poison',Blast:'blast',Paralysis:'paralysis',Sleep:'sleep'})[e]||'attack';
 const RARITY=['#9caaa8','#b9bab6','#83bc77','#7ac3d8','#9ea6eb','#d2a4e2','#e1b076','#e17d72','#c4d6c9','#a8e1de','#e0c88e','#e3b954'];
-export function rarityColor(r){return RARITY[Math.max(0,Math.min(RARITY.length-1,Number(r)||0))]}
+export function rarityColor(r){return RARITY[Math.max(0,Math.min(RARITY.length-1,r==='X'?11:Number(r)||0))]}

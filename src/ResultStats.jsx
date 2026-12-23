@@ -1,3 +1,4 @@
+import {localizedElement} from './localized-element.jsx';
 import React,{useEffect,useMemo,useState} from 'react';
 import {ChevronDown,Info,Check,Target,ArrowRight} from 'lucide-react';
 import {calculateStats,getCombatConditions,SHARPNESS_NAMES,SHARPNESS_COLORS,RAW_SHARP} from './stats.js';
@@ -78,7 +79,7 @@ export function ResultStats({result:r,data}){
    <div><GameIcon name="affinity" color="#c9afe4" size={30}/><span>Golpe crítico</span><b>×{s.positiveCrit.toFixed(2)}</b></div>
    <div><GameIcon name="attack" color="#e5b171" size={30}/><span>Físico efectivo estimado</span><b>{fmt(s.effectiveRaw)}</b></div>
    <div><GameIcon name="skills" color="#a6cba3" size={30}/><span>Habilidades activas</span><b>{Object.values(r.activated||{}).filter(a=>a.points>0).length}</b></div>
-   <div><GameIcon name="slots" color="#d5aa76" size={30}/><span>Ranuras libres</span><b>{r.freeSlots??0}</b></div>
+   <div><GameIcon name="slots" color="#d5aa76" size={30}/><span>Ranuras libres del set</span><b>{r.freeSlots??0}<small> / {r.items?.reduce((n,it)=>n+it.slots,0)??0}</small></b><small>{r.items?.[5]?.slots??weapon[6]} ranuras del arma</small></div>
   </div>
   {s.phial&&<div className="phial-line"><GameIcon name={weaponClass} rarity={weapon[11]} size={32} color="#d2b177"/><span>{weaponClass==='charge_blade'?'Vial':'Tipo de vial'} <strong>{s.phial==='Impact'?'Impacto':s.phial==='Element'?'Elemental':s.phial==='Power'?'Potencia':s.phial}</strong></span>{s.artilleryBonus>0&&<span className="positive">Artillería +{s.artilleryBonus}% daño de explosión del vial</span>}</div>}
   <WeaponDetails {...{weapon,weaponClass,result:r}}/><h3 className="resistance-title">Resistencias elementales</h3><div className="resistance-grid">{s.resistances.map((q,i)=>{const e=['Fire','Water','Thunder','Ice','Dragon'][i];return <div key={e}><GameIcon name={elementIcon(e)} size={31} color={ELEMENT_COLORS[e]}/><span>{ELEMENT_NAMES[e]}</span><b className={q.value<0?'negative':q.value>0?'positive':''}>{signed(q.value)}</b><Change value={q.value-q.base}/></div>})}</div>

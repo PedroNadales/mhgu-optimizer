@@ -1,3 +1,4 @@
+import {localizedElement} from './localized-element.jsx';
 import {MaterialIcon} from './MaterialIcon.jsx';
 import React,{useEffect,useMemo,useState} from 'react';
 import {Search,Plus,X,Check,Trash2,ArrowRight,ChevronDown,Info,Bookmark,Calculator,GitCompareArrows,ClipboardList,Package,SlidersHorizontal,Anvil} from 'lucide-react';

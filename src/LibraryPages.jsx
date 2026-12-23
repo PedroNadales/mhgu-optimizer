@@ -1,3 +1,4 @@
+import {localizedElement} from './localized-element.jsx';
 import {MaterialIcon} from './MaterialIcon.jsx';
 import {WeaponViewer} from './WeaponViewer.jsx';
 import {MonsterAnatomy,MonsterReferenceView} from './MonsterAnatomy.jsx';
