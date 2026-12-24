@@ -2,7 +2,8 @@ import {localizedElement} from './localized-element.jsx';
 import React,{useEffect,useRef,useState} from 'react';
 import {Box,FolderOpen,RotateCcw,Minus,Plus,ChevronLeft,ChevronRight,Sun,Unplug,Maximize2,Minimize2} from 'lucide-react';
 import {PARTS,PART_NAMES,fetchData} from './data.js';
-import {pieceKey} from './armor-arc.js';
+import {WeaponPicker,weaponModel} from './WeaponPicker.jsx';
+import {pieceKey,invisiblePiece} from './armor-arc.js';
 import {connectArmor,readPiece,useArmorFiles} from './armor-session.js';
 import './armor-3d.css';
 
@@ -16,7 +17,9 @@ export function useArmorViews(){
  return index;
 }
 
-function Stage({models}){
+function Stage({models,gender,solo,single}){
+ const [pose,setPose]=useState('rest');
+ const mode=single||solo?'bind':pose;
  const canvas=useRef(null),scene=useRef(null),panel=useRef(null);
  const [failed,setFailed]=useState(false),[ready,setReady]=useState(false);
  const [light,setLight]=useState(100),[bg,setBg]=useState('slate'),[large,setLarge]=useState(false);
@@ -27,7 +30,8 @@ function Stage({models}){
   }).catch(()=>{if(live)setFailed(true)});
   return()=>{live=false;scene.current?.dispose();scene.current=null};
  },[]);
- useEffect(()=>{if(ready)scene.current.show(models)},[ready,models]);
+ useEffect(()=>{if(ready)scene.current.show(models,gender,solo)},[ready,models,gender,solo]);
+ useEffect(()=>{if(ready)scene.current.pose(mode)},[ready,mode]);
  useEffect(()=>{if(ready)scene.current.light(light/100)},[ready,light]);
  useEffect(()=>{
   if(!large)return;
@@ -46,6 +50,12 @@ function Stage({models}){
   <canvas tabIndex={0} aria-label="Armadura en 3D" onKeyDown={keyPress} ref={canvas} onWebGLContextLost={e=>{e.preventDefault();setFailed(true)}}/>
   {(!ready||failed)&&<p className="forge-3d-error" role="status">{failed?'No se pudo iniciar el visor. Comprueba WebGL 2 y vuelve a abrir la vista.':'Cargando visor 3D…'}</p>}
   <button className="icon-btn forge-expand" aria-label={large?'Reducir visor':'Ampliar visor'} onClick={()=>setLarge(v=>!v)}>{large?<Minimize2 size={18}/>:<Maximize2 size={18}/>}</button>
+  {!single&&!solo&&<select className="forge-pose" aria-label="Postura y movimiento" value={pose} onChange={e=>setPose(e.target.value)}>
+   <option value="rest">En reposo</option>
+   <option value="idle">Respirar</option>
+   <option value="look">Mirar alrededor</option>
+   <option value="bind">Pose en T</option>
+  </select>}
   <div className="forge-camera">
    <button aria-label="Girar a la izquierda" onClick={()=>scene.current?.rotate(-Math.PI/6)}><ChevronLeft size={18}/></button>
    <button aria-label="Alejar" onClick={()=>scene.current?.zoom(1.22)}><Minus size={17}/></button>
@@ -60,27 +70,40 @@ function Stage({models}){
  </dialog>
 }
 
-export function Armor3D({index,selected,gender,single=false}){
+export function Armor3D({index,selected,gender,single=false,weapon,onWeapon,classes}){
  const files=useArmorFiles(),picker=useRef(null);
  const [error,setError]=useState(''),[result,setResult]=useState(null);
  const [face,setFace]=useState(true);
- const keys=selected.map((a,i)=>a?pieceKey(index,PARTS[i],a[0],gender)||'?':'');
- const signature=JSON.stringify([keys,gender,face,single]);
- const count=keys.filter(Boolean).length;
+ const [soloWeapon,setSoloWeapon]=useState(false);
+ const modelKey=weaponModel(weapon);
+ const armed=!!modelKey&&files.has('weapon:'+modelKey);
+ const keys=selected.map((a,i)=>a?invisiblePiece(PARTS[i],a[0])?'zero':pieceKey(index,PARTS[i],a[0],gender)||'?':'');
+ const solo=armed&&(soloWeapon||!keys.some(k=>k&&k!=='zero'));
+ const signature=JSON.stringify([keys,gender,face,single,armed?modelKey:'',solo]);
+ const count=keys.filter(Boolean).length+Number(armed);
  useEffect(()=>{
   if(!files.size||!index||!count){setResult(null);return}
   let live=true;
-  const [ids,g,withFace,solo]=JSON.parse(signature);
-  const inputs=ids.map(k=>files.get(k));
-  if(!solo&&withFace&&inputs[0])inputs.push(files.get((g?'f':'m')+':face'));
-  Promise.all(inputs.map(file=>file?readPiece(file).catch(()=>null):null)).then(items=>{
+  const [ids,g,withFace,catalog,weaponId,onlyWeapon]=JSON.parse(signature);
+  const prefix=g?'f':'m';
+  const faceNeeded=!onlyWeapon&&!catalog&&withFace&&(ids[0]==='zero'||files.has(ids[0]));
+  const inputs=[...ids.map(k=>onlyWeapon?null:files.get(k)),faceNeeded?files.get(prefix+':face'):null,files.get('weapon:'+weaponId)];
+  const read=file=>file?readPiece(file).catch(()=>null):null;
+  Promise.all(inputs.map(read)).then(async items=>{
    if(!live)return;
-   const missing=ids.flatMap((id,i)=>id&&!items[i]?[PART_NAMES[i]]:[]);
-   const models=items.filter(Boolean);
-   if(!items[0]&&items[5])models.pop();
+   const missing=onlyWeapon?[]:ids.flatMap((id,i)=>id&&!items[i]?[[PART_NAMES[i],id==='zero'?'Sin modelo propio':id==='?'?'Sin referencia':inputs[i]?'Archivo incompatible o dañado':'Falta el archivo local',id]]:[]);
+   const models=items.slice(0,5).filter(Boolean);
+   if(items[5]&&(items[0]||ids[0]==='zero'))models.push(items[5]);
+   if(items[6])models.push({...items[6],weapon:weaponId});
+   else if(weaponId)missing.push(['Arma','Archivo incompatible o dañado',weaponId]);
+   if(!models.some(m=>m.textures.skin)&&models.some(m=>m.geometry.some(p=>p.texture==='skin'))){
+    const base=await read(files.get(prefix+'001:chest'));
+    if(base?.textures.skin)models.push({textures:{skin:base.textures.skin},warnings:[],geometry:[]});
+   }
+   if(!live)return;
    const sharedSkin=models.some(m=>m.textures.skin);
    const degraded=models.some(m=>m.warnings.length||m.geometry.some(p=>!m.textures[p.texture]&&!(sharedSkin&&p.texture==='skin')));
-   setResult({signature,files,models,missing,degraded,faceMissing:inputs.length===6&&!items[5]});
+   setResult({signature,files,models,missing,degraded,faceMissing:faceNeeded&&!items[5],gender:g,solo:onlyWeapon||models.every(m=>m.weapon)});
   });
   return()=>{live=false};
  },[signature,files,index,count]);
@@ -104,9 +127,9 @@ export function Armor3D({index,selected,gender,single=false}){
    <small>Los archivos se leen en esta pestaña. Al recargar tendrás que volver a elegir la carpeta.</small>
   </div>:<>
    {!index?<p>Cargando…</p>:!index.parts?<p>No se pudo cargar el índice de armaduras.</p>:!count?<p>Elige una pieza para verla en 3D.</p>:<>
-    {shown?.models.length>0&&<Stage models={shown.models}/>}
+    {shown?.models.length>0&&<Stage models={shown.models} gender={shown.gender} solo={shown.solo} single={single}/>}
     {!current&&<p role="status">Cargando piezas…</p>}
-    {!!current?.missing.length&&<p role="status">Piezas sin modelo disponible · {current.missing.map((p,i)=><span key={p}>{i?', ':''}{p}</span>)}</p>}
+    {current?.missing.map(([part,reason,id])=><p role="status" key={part}><strong>{part}</strong> · {reason} {id!=='?'&&id!=='zero'&&<code translate="no">{id}</code>}</p>)}
     {current?.degraded&&<p>Algunos materiales usan un color aproximado.</p>}
     {current?.faceMissing&&<p>No se encontró la cara base.</p>}
    </>}
@@ -114,7 +137,13 @@ export function Armor3D({index,selected,gender,single=false}){
     <button className="text-button" onClick={()=>picker.current.click()}><FolderOpen size={15}/> Cambiar carpeta</button>
     {!single&&keys[0]&&<label className="check"><input type="checkbox" checked={face} onChange={e=>setFace(e.target.checked)}/> Cara base</label>}
    </div>
-   {!!current?.models.length&&<small>Pose base · Arrastra para girar y usa dos dedos o la rueda para acercar.</small>}
+   {!!current?.models.length&&<small>Arrastra para girar y usa dos dedos o la rueda para acercar.</small>}
+   {!single&&<WeaponPicker classes={classes} files={files} weapon={weapon} onWeapon={w=>{setSoloWeapon(false);onWeapon(w)}}/>}
+   {armed&&keys.some(k=>k&&k!=='zero')&&<div className="seg">
+    <button className={!solo?'current':''} aria-pressed={!solo} onClick={()=>setSoloWeapon(false)}>Conjunto</button>
+    <button className={solo?'current':''} aria-pressed={solo} onClick={()=>setSoloWeapon(true)}>Solo arma</button>
+   </div>}
+   {modelKey&&!armed&&[...files.keys()].some(k=>k.startsWith('weapon:'))&&<p role="status">Falta el archivo local del arma.</p>}
   </>}
   {error&&<p role="alert">{error}</p>}
  </section>

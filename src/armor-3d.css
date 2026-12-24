@@ -27,3 +27,10 @@
 .forge-light button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
 .forge-stage .forge-3d-error{position:absolute;top:30%;left:10%;width:80%;background:#151722ef;border-radius:8px;padding:14px;color:#fff;text-align:center}
 @media(max-width:600px){.forge-3d{padding:10px}.forge-3d .forge-stage:not(.expanded){height:clamp(345px,50vh,480px)}.forge-connect .button{width:100%}}
+.forge-stage .forge-pose{position:absolute;top:10px;left:10px;background:#12131dee;color:white;border:1px solid #ffffff35;border-radius:8px;font-size:13px;width:auto;max-width:calc(100% - 70px);height:36px;padding:0 10px;cursor:pointer}
+.forge-weapon{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:8px;min-width:0}
+.forge-weapon strong{display:flex;align-items:center;gap:6px;font-size:14px}
+.forge-weapon strong svg{color:var(--accent)}
+.forge-weapon code{overflow-wrap:anywhere;color:var(--muted);font-size:12px}
+.forge-weapon-fields{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));min-width:0}
+.forge-weapon-fields select{width:100%;min-width:0;text-overflow:ellipsis}

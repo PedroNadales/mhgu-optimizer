@@ -6,9 +6,13 @@ let collection=new Map();
 const listeners=new Set(),cache=new Map();
 const subscribe=fn=>{listeners.add(fn);return ()=>listeners.delete(fn)};
 export const useArmorFiles=()=>useSyncExternalStore(subscribe,()=>collection);
-export function connectArmor(files){
+export function connectArmor(files,weapons=false){
  const next=localFiles(files);
- if(files&&files.length&&![...next.keys()].some(k=>!k.endsWith(':face')))return false;
+ if(files.length){
+  if(![...next.keys()].some(k=>k.startsWith('weapon:')===weapons&&!k.endsWith(':face')))return false;
+  // Replacing either folder preserves the other selection.
+  for(const [key,file] of collection)if(key.startsWith('weapon:')!==weapons&&!next.has(key))next.set(key,file);
+ }
  collection=next;cache.clear();listeners.forEach(fn=>fn());
  return true;
 }

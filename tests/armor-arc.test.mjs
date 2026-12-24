@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {deflateSync} from 'node:zlib';
 import {readFileSync} from 'node:fs';
-import {localFiles,pieceKey,decodeArmor,readModel,readTexture} from '../src/armor-arc.js';
+import {Vector3} from "three";
+import {localFiles,invisiblePiece,seriesKey,pieceKey,decodeArmor,readModel,readTexture} from '../src/armor-arc.js';
 import {makeArmorGroup} from '../src/armor-scene.js';
 import {connectArmor,readPiece} from '../src/armor-session.js';
 
@@ -58,7 +59,7 @@ test('decode compressed mesh, original coordinates, texture, triangle restart an
  assert.deepEqual([...mesh.indices],[0,1,2,1,3,2]);
  assert.deepEqual([...parsed.textures.base.rgba.slice(0,4)],[255,0,0,255]);
  const group=makeArmorGroup([parsed,parsed]);
- assert.equal(group.children.length,2);assert.equal(group.children[0].material.map.image.width,4);
+ assert.equal(group.children.filter(m=>m.isSkinnedMesh).length,2);assert.equal(group.children[0].material.map.image.width,4);
  group.userData.release();
  if(process.env.FORGE_FIXTURE_DIR){
   const {mkdirSync,writeFileSync}=await import('node:fs');
@@ -75,4 +76,64 @@ test('malformed, oversized and out-of-bounds inputs are rejected',async()=>{
  await assert.rejects(decodeArmor(new Blob(['invalid'])));
  const m=makeModel();m.writeUInt16LE(900,700);
  assert.throws(()=>readModel(m));assert.throws(()=>readTexture(Buffer.alloc(24)));
+});
+test('every wearable slot has a model or a verified zero model ID',()=>{
+ const get=name=>JSON.parse(readFileSync('public/data/'+name+'.json'));
+ const index=get('armor-views');
+ let linked=0,zero=0,added=0;
+ for(const [part,chunks] of Object.entries(get('manifest').armor)){
+  for(let i=0;i<chunks;i++)for(const a of get('armor-'+part+'-'+i)){
+   if(!a[7])continue;
+   if(invisiblePiece(part,a[0])){zero++;continue}
+   for(const g of [0,1])if(a[9]===2||a[9]===g){
+    assert.ok(pieceKey(index,part,a[0],g),a[1]+' '+part+' '+g);
+   }
+   if(!index.parts[part][a[0]])added++;
+   linked++;
+  }
+ }
+ assert.deepEqual({linked,zero,added},{linked:5623,zero:14,added:365});
+ assert.equal(pieceKey(index,'head',684,0),null);
+ assert.equal(pieceKey(index,'head',684,1),'f566:head');
+ assert.equal(seriesKey(index,'legs',512),seriesKey(index,'head',512));
+});
+test('arm pivots and weighted movement follow the shared skeleton without mutating buffer data',()=>{
+ const b=makeModel();b[132]=6;
+ const geometry=readModel(b),mesh=geometry[0];
+ mesh.positions.set([46,37,-2]);
+ const group=makeArmorGroup([{geometry,textures:{}}]);
+ const vertex=()=>group.children[0].getVertexPosition(0,new Vector3());
+ assert.ok(vertex().y<15);
+ group.userData.pose('bind');
+ assert.ok(vertex().distanceTo(new Vector3(46,37,-2))<.001);
+ group.userData.pose('idle',1);
+ const idle=vertex();
+ group.userData.pose('look',1);
+ assert.ok(vertex().distanceTo(idle)>1);
+ assert.deepEqual([...mesh.positions.slice(0,3)],[46,37,-2]);
+ group.userData.release();
+});
+test('weapon folders and multiple components stay separate from the hunter',async()=>{
+ const files=localFiles(['weapon/w14/025.arc','weapon/w11/002.arc','weapon/w05/000.arc','weapon/w03/readme.txt'].map(webkitRelativePath=>({webkitRelativePath})));
+ assert.deepEqual([...files.keys()],['weapon:gaxe025','weapon:sou002']);
+ const archive=makeArchive();
+ archive.fill(0,92,156);archive.write('gaxe025_BM',92);
+ const model=await decodeArmor(new Blob([archive]));
+ assert.ok(model.textures.base);
+ model.weapon='gaxe025';
+ model.geometry.push({...model.geometry[0],component:'sld025'});
+ for(const solo of [false,true]){
+  const group=makeArmorGroup([model],{solo});
+  const meshes=[];group.traverse(m=>{if(m.isMesh)meshes.push(m)});
+  assert.equal(meshes.length,2);
+  assert.notEqual(meshes[0].parent,meshes[1].parent);
+  assert.equal(meshes[0].material.map,meshes[1].material.map);
+  group.userData.release();
+ }
+});
+test('BC3 mask preserves separate gloss and opaque albedo',()=>{
+ const tex=makeTexture();tex[24]=255;tex[25]=0;tex[26]=8;
+ const decoded=readTexture(tex);
+ assert.deepEqual([...decoded.gloss.slice(0,2)],[255,0]);
+ assert.equal(decoded.rgba[7],255);
 });
