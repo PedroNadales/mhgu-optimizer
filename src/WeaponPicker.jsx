@@ -9,7 +9,7 @@ import refs from './weapon-views-index.json' with {type:'json'};
 export function weaponModel(weapon){
  return refs.classes[weapon?.type]?.[weapon?.id]?.[1]||'';
 }
-export function WeaponPicker({classes,weapon,onWeapon,files}){
+export function WeaponPicker({classes,weapon,onWeapon,files,gallery=false}){
  const picker=useRef(null);
  const [error,setError]=useState(false),[rows,setRows]=useState(null);
  const available=Array.from(files.keys()).some(k=>k.startsWith('weapon:'));
@@ -31,10 +31,11 @@ export function WeaponPicker({classes,weapon,onWeapon,files}){
   if(list?.length)setError(!connectArmor(list,true));
   e.target.value='';
  }
+ if(gallery&&!available)return null;
  return <div className="forge-weapon">
-  <input hidden ref={picker} type="file" multiple webkitdirectory="" onChange={choose}/>
+  {!gallery&&<input hidden ref={picker} type="file" multiple webkitdirectory="" onChange={choose}/>}
   <div className="forge-3d-info"><strong><Swords size={16}/> Arma visual</strong>
-   <button className="text-button" onClick={()=>picker.current.click()}><FolderOpen size={15}/>{available?'Cambiar carpeta de armas':'Conectar armas'}</button>
+   {!gallery&&<button className="text-button" onClick={()=>picker.current.click()}><FolderOpen size={15}/>{available?'Cambiar carpeta de armas':'Conectar armas'}</button>}
   </div>
   {!available&&<code translate="no">romfs/nativeNX/arc/weapon</code>}
   {error&&<p role="alert">Selecciona la carpeta weapon que contiene w00, w01 y las demás clases.</p>}

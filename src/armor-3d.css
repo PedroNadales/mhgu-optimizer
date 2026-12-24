@@ -34,3 +34,17 @@
 .forge-weapon code{overflow-wrap:anywhere;color:var(--muted);font-size:12px}
 .forge-weapon-fields{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));min-width:0}
 .forge-weapon-fields select{width:100%;min-width:0;text-overflow:ellipsis}
+.forge-gallery,.forge-gallery-report{display:grid;min-width:0;gap:10px;grid-template-columns:minmax(0,1fr)}
+.forge-gallery{border-bottom:1px solid var(--line);padding-bottom:14px}
+.forge-gallery strong,.forge-gallery-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.forge-gallery strong svg{color:var(--accent)}
+.forge-gallery-actions button{flex:1 1 auto}
+.forge-gallery-report progress{accent-color:var(--accent);width:100%;height:6px}
+.forge-gallery-report small{overflow-wrap:anywhere}
+.forge-spin{background:radial-gradient(ellipse at 50% 42%,#464855,#12131c 78%);border:1px solid var(--line);border-radius:8px;display:grid;justify-items:center;gap:8px;padding:0 0 12px}
+.forge-spin-art{touch-action:pan-y;cursor:grab;height:clamp(280px,48vh,540px);width:100%;position:relative;overflow:hidden}
+.forge-spin-art:active{cursor:grabbing}
+.forge-spin-art canvas{position:absolute;width:100%;height:100%;object-fit:contain;inset:0}
+.forge-spin-art span,.forge-spin-art p{position:absolute;background:#12131ddd;color:#eee;font-size:12px;padding:6px 9px;border-radius:6px;top:10px;left:10px}
+.forge-spin-art span{right:10px;left:auto}
+.forge-spin button:disabled{opacity:.4}

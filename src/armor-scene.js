@@ -85,14 +85,7 @@ export function mountScene(canvas){
  controls.minPolarAngle=0.07;
  controls.maxPolarAngle=Math.PI-0.07;
  controls.zoomSpeed=0.85;
- const fill=new THREE.HemisphereLight(0xfff6eb,0xbcc9ef,1.7);
- const key=new THREE.DirectionalLight(0xffead5,2.1);
- key.position.set(4,7,5);
- const rim=new THREE.DirectionalLight(0xb9dbff,1.8);
- rim.position.set(-5,3,-4);
- const front=new THREE.DirectionalLight(0xffffff,0.65);
- front.position.set(-2,1,5);
- scene.add(fill,key,rim,front);
+ const {fill,key,front}=studioLights(scene);
  let group=null,dist=340,center=new THREE.Vector3(),frame=0,dirty=false;
  let weaponOnly=false,mode='rest',visible=true,start=0,last=0;
  function draw(){
@@ -173,4 +166,16 @@ export function mountScene(canvas){
    cancelAnimationFrame(frame);renderer.dispose();
   }
  };
+}
+
+export function studioLights(scene){
+ const fill=new THREE.HemisphereLight(0xfff6eb,0xbcc9ef,1.7);
+ const key=new THREE.DirectionalLight(0xffead5,2.1);
+ key.position.set(4,7,5);
+ const rim=new THREE.DirectionalLight(0xb9dbff,1.8);
+ rim.position.set(-5,3,-4);
+ const front=new THREE.DirectionalLight(0xffffff,0.65);
+ front.position.set(-2,1,5);
+ scene.add(fill,key,rim,front);
+ return {fill,key,front};
 }

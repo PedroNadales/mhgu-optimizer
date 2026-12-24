@@ -7,3 +7,11 @@ system.*
 system(*)
 upload/
 .env*
+# Private local renders and game files
+FORGE-*/
+*.arc
+*.mod
+*.tex
+*.glb
+*.gltf
+public/gallery/

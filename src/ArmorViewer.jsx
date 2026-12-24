@@ -6,6 +6,8 @@ import {WeaponPicker,weaponModel} from './WeaponPicker.jsx';
 import {pieceKey,invisiblePiece} from './armor-arc.js';
 import {connectArmor,readPiece,useArmorFiles} from './armor-session.js';
 import './armor-3d.css';
+const Turntable=React.lazy(()=>import('./Turntable.jsx'));
+const studio=new URLSearchParams(location.search).get('estudio')==='1';
 
 export function useArmorViews(){
  const [index,setIndex]=useState(null);
@@ -119,9 +121,12 @@ export function Armor3D({index,selected,gender,single=false,weapon,onWeapon,clas
   <div className="forge-3d-title"><Box size={18}/><h3>Visor 3D</h3>
    {connected&&<button className="icon-btn" title="Desconectar carpeta" aria-label="Desconectar carpeta" onClick={()=>{connectArmor([]);setError('')}}><Unplug size={15}/></button>}
   </div>
+  {!single&&(studio||(!connected&&__FORGE_GALLERY__))&&<React.Suspense fallback={<small>Cargando…</small>}>
+   <Turntable {...{files,keys,weapon,classes,onWeapon,studio}}/>
+  </React.Suspense>}
   <input hidden ref={picker} type="file" multiple webkitdirectory="" onChange={choose}/>
   {!connected?<div className="forge-connect">
-   <p>Selecciona la carpeta de armaduras de MHGU en tu dispositivo.</p>
+   {__FORGE_GALLERY__&&!single?<p>Opcional · Conecta tus archivos para usar el 3D libre.</p>:<p>Selecciona la carpeta de armaduras de MHGU en tu dispositivo.</p>}
    <code translate="no">romfs/nativeNX/arc/player/com</code>
    <button className="button primary" onClick={()=>picker.current.click()}><FolderOpen size={16}/> Elegir carpeta</button>
    <small>Los archivos se leen en esta pestaña. Al recargar tendrás que volver a elegir la carpeta.</small>

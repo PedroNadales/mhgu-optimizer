@@ -1136,5 +1136,22 @@
   "Arrastra para girar y usa dos dedos o la rueda para acercar.": "Drag to rotate. Pinch or use the wheel to zoom.",
   "Solo arma": "Weapon only",
   "Falta el archivo local del arma.": "Local weapon file missing.",
-  "Conjunto": "Outfit"
+  "Conjunto": "Outfit",
+  "Vista giratoria": "Rotating preview",
+  "Estudio privado": "Private studio",
+  "Las vistas se crean en este dispositivo. Solo se guardan imágenes WebP y su índice al exportar.": "Previews are created on this device. Export saves only WebP images and their index.",
+  "Probar selección": "Preview selection",
+  "Abrir galería local": "Open local gallery",
+  "Exportar selección": "Export selection",
+  "Exportar todo": "Export all",
+  "Para exportar usa Chrome o Edge de escritorio.": "Use desktop Chrome or Edge to export.",
+  "No se pudo leer la vista.": "Unable to read preview.",
+  "Selecciona la carpeta que contiene gallery.json y sus imágenes WebP.": "Select the folder containing gallery.json and its WebP images.",
+  "No se pudo generar la vista. Comprueba los archivos, WebGL y el espacio disponible.": "Could not generate preview. Check files, WebGL and free disk space.",
+  "Ocho ángulos · Arrastra para girar. Las superposiciones son aproximadas.": "Eight angles · Drag to rotate. Layering is approximate.",
+  "Elige una pieza disponible en la galería.": "Choose a piece available in the gallery.",
+  "Sin vista en esta galería": "No preview in this gallery",
+  "Archivos omitidos": "Skipped files",
+  "Opcional · Conecta tus archivos para usar el 3D libre.": "Optional · Connect your files for free 3D rotation.",
+  "Detener": "Stop"
 }
