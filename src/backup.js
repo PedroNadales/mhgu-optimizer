@@ -1,6 +1,7 @@
 import {normalizePreferences,DEFAULT_PREFERENCES} from './preferences.js';
 import {PARTS} from './data.js';
-const keys=['saved','manual','characters','character','manual-draft','builder-settings','assist','farm-stock','farm-plans','preferences'];
+const keys=['saved','manual','characters','character','manual-draft','builder-settings','assist','farm-stock','farm-plans','preferences','looks','look-draft'];
+const optionalKeys=new Set(['looks','look-draft']);
 export const BACKUP_KEYS=Object.freeze(keys);
 export const MAX_BACKUP_BYTES=16*1024*1024;
 const classes=['great_sword','long_sword','sword_and_shield','dual_blades','hammer','hunting_horn','lance','gunlance','switch_axe','charge_blade','insect_glaive','bow','light_bowgun','heavy_bowgun'];
@@ -25,8 +26,11 @@ function draft(d){
 }
 const character=c=>record(c)&&text(c.name,200)&&int(c.rank,0,65535)&&int(c.slot,1,3)&&array(c.charms,2000,charm)&&array(c.armor,2000,a=>record(a)&&PARTS.includes(a.part)&&int(a.id,1)&&int(a.level,1,32))&&array(c.weapons,2000,w=>record(w)&&int(w.kind,7,21)&&int(w.id,1)&&int(w.level,1,32))&&numericMap(c.jewels);
 const nullable=(v,f)=>v===null||f(v);
+const look=x=>record(x)&&(text(x.id,200)||int(x.id))&&text(x.name,120)&&[0,1].includes(x.gender)&&record(x.pieces)&&Object.keys(x.pieces).length===5&&PARTS.every(p=>Object.hasOwn(x.pieces,p)&&(x.pieces[p]===null||int(x.pieces[p],1)))&&text(x.notes??'',1500)&&(x.baseSetId==null||text(x.baseSetId,200)||int(x.baseSetId))&&(x.updatedAt==null||text(x.updatedAt,50));
+const savedMeta=s=>(s.folder==null||text(s.folder,80))&&(s.notes==null||text(s.notes,1500))&&(s.tags==null||array(s.tags,12,t=>text(t,35)))&&(s.favorite==null||typeof s.favorite==='boolean')&&(s.createdAt==null||text(s.createdAt,50))&&(s.updatedAt==null||text(s.updatedAt,50))&&(s.history==null||array(s.history,30,h=>record(h)&&['created','edited','favorite','duplicated'].includes(h.action)&&text(h.at,50)));
 const valid={
- saved:x=>array(x,10000,s=>record(s)&&(int(s.id)||text(s.id,200))&&text(s.name)&&result(s.result)&&array(s.targets||[],205,target)),
+ saved:x=>array(x,10000,s=>record(s)&&(int(s.id)||text(s.id,200))&&text(s.name)&&result(s.result)&&array(s.targets||[],205,target)&&savedMeta(s)),
+ looks:x=>array(x,10000,l=>look(l)&&l.name.trim().length>0),'look-draft':look,
  manual:x=>array(x,10000,charm),characters:x=>array(x,3,character),character:x=>int(x,0,2),'manual-draft':draft,
  'builder-settings':x=>record(x)&&classes.includes(x.weaponClass)&&Array.isArray(x.weapon)&&x.weapon.length===2&&int(x.weapon[0],1)&&int(x.weapon[1],1,99)&&int(x.rank,1,13)&&int(x.village,0,10)&&[0,1].includes(x.gender)&&array(x.targets,205,target)&&typeof x.preventNegative==='boolean'&&['defense','slots'].includes(x.goal),
  assist:x=>record(x)&&record(x.locked)&&Object.entries(x.locked).every(([k,v])=>PARTS.includes(k)&&(v==null||int(v,1)))&&record(x.excluded)&&Object.entries(x.excluded).every(([k,v])=>PARTS.includes(k)&&array(v,10000,n=>int(n,1)))&&array(x.monsters,10000,n=>int(n,1))&&typeof x.suggest==='boolean',
@@ -56,7 +60,7 @@ export function validateBackup(input){
  if(Object.keys(input.data).some(k=>!keys.includes(k)))throw Error('La copia contiene datos desconocidos.');
  const data={};
  for(const k of keys){
-  if(!Object.hasOwn(input.data,k))throw Error('Faltan datos en la copia: '+k);
+  if(!Object.hasOwn(input.data,k)){if(optionalKeys.has(k))continue;throw Error('Faltan datos en la copia: '+k);}
   const v=input.data[k];
   if(!nullable(v,valid[k]))throw Error('Datos inválidos en la copia: '+k);
   data[k]=v;
@@ -67,12 +71,12 @@ export function validateBackup(input){
 }
 export function backupSummary(backup){
  const d=backup.data;
- return {sets:d.saved?.length||0,chars:d.characters?.length||0,charms:(d.manual?.length||0)+(d.characters||[]).reduce((sum,c)=>sum+c.charms.length,0),plans:Object.keys(d['farm-plans']||{}).length};
+ return {sets:d.saved?.length||0,chars:d.characters?.length||0,charms:(d.manual?.length||0)+(d.characters||[]).reduce((sum,c)=>sum+c.charms.length,0),plans:Object.keys(d['farm-plans']||{}).length,looks:d.looks?.length||0};
 }
 export function restoreBackup(storage,input){
  const b=validateBackup(input),old=new Map(keys.map(k=>[k,storage.getItem('forge-'+k)]));
  try{
-  for(const k of keys){const key='forge-'+k,v=b.data[k];if(v===null)storage.removeItem(key);else storage.setItem(key,JSON.stringify(v))}
+  for(const k of keys){if(!Object.hasOwn(b.data,k))continue;const key='forge-'+k,v=b.data[k];if(v===null)storage.removeItem(key);else storage.setItem(key,JSON.stringify(v))}
  }catch(e){
   for(const [k,v] of old)try{const key='forge-'+k;if(v===null)storage.removeItem(key);else storage.setItem(key,v)}catch{}
   throw Error('No se pudo restaurar la copia. Comprueba el espacio de almacenamiento del navegador.');

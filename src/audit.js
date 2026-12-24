@@ -3,13 +3,15 @@ import {anatomyReference} from './monster-anatomy.js';
 import {materialIconData} from './material-icons.js';
 import {iconSources} from './icon-sources.js';
 import {PARTS} from './data.js';
+import {armorViewReference} from './collection.js';
+import {areaImage} from './maps.js';
 const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
 const exists=x=>typeof x==='string'&&x.trim().length>0;
 const dummy=w=>/\(DUMMY\)/i.test(w[3]);
 const packed=w=>w[4]*1000000+(w[5]+100)*1000+w[6]*100+w[7];
 const safeURL=x=>typeof x==='string'&&/^https:\/\//.test(x);
 export function unpackWeaponStat(p){return {attack:Math.floor(p/1000000),affinity:Math.floor(p/1000)%1000-100,slots:Math.floor(p/100)%10,defense:p%100}}
-export function auditTables({data,weapons,trees,monsters,materials,reference,locations={}}){
+export function auditTables({data,weapons,trees,monsters,materials,reference,locations={},armorViews=null,mapReferences=null}){
  const translationSeen=new Set();
  const issues=[],summary={weapons:0,armor:0,jewels:0,skills:0,monsters:0,materials:0,compared:0,visuals:0},images=[];
  const push=(kind,code,scope,id,name,detail)=>issues.push({kind,code,scope,id:String(id),name,detail});
@@ -42,6 +44,8 @@ export function auditTables({data,weapons,trees,monsters,materials,reference,loc
  for(const m of monsters){summary.monsters++;pair(m[1],m[2],'bestiary',m[0]);if(m[3]!==1){const ref=anatomyReference(m[0]);addImage('bestiary',m[0],m[1],ref?[ref.url]:[])}if(m[4])addImage('monster-icons',m[0],m[1],['https://raw.githubusercontent.com/JoeLago/MHGUDB-iOS/master/'+m[4]])}
  for(const [id,m] of Object.entries(materials)){summary.materials++;pair(m[0],m[1],'materials',id);const icon=materialIconData(id);if(icon)addImage('material-icons',id,m[0],icon.sources);else if(!/Materials$/i.test(m[1]||''))push('info','visual-missing','material-icons',id,m[0],'No hay icono específico catalogado.')}
  for(const [id,name] of Object.entries(locations))push('info','translation-missing','locations',id,name,'La tabla de localizaciones solo conserva un idioma; falta confirmar la pareja bilingüe.');
+ if(armorViews){const seen=new Set();for(const p of PARTS)for(const a of data.armors[p]||[]){const refs=[0,1].filter(g=>a[9]===2||a[9]===g).map(g=>armorViewReference(armorViews,p,a[0],g)).filter(Boolean);if(refs.length){for(const ref of refs){if(seen.has(ref.url))continue;seen.add(ref.url);addImage('armor-views',p+':'+a[0]+':'+ref.url.split('/').at(-1),a[1],[ref.url])}}else if(a[7]>0)push('info','visual-missing','armor-views',p+':'+a[0],a[1],'Sin vista de armadura verificada.');}}
+ if(mapReferences)for(const [id,ref] of Object.entries(mapReferences))for(const area of ref.areas||[]){const url=areaImage(ref,area);if(url)addImage('map-views',id+':'+area,ref.en+' · '+area,[url]);}
  for(const name of [...PARTS,...data.manifest.classes.map(c=>c.key),'charm','attack','defense','affinity','fire','water','thunder','ice','dragon','health','stamina','sharpness','skills','slots'])addImage('equipment-icons',name,name,iconSources(name,4));
  return {summary,issues,images};
 }

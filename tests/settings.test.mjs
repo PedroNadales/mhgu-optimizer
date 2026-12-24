@@ -31,7 +31,7 @@ test('backup round trips a real shared set, charms, settings and farming without
  s.setItem('forge-manual',JSON.stringify([{id:'manual-1',slots:3,skills:[[71,6],[90,9]]}]));
  s.setItem('forge-farm-stock',JSON.stringify({'318':40}));s.setItem('forge-farm-plans',JSON.stringify({'sample':{completed:{'weapon-1':true},choices:{},start:0}}));
  s.setItem('forge-preferences',JSON.stringify({...DEFAULT_PREFERENCES,language:'en',theme:'jade'}));
- const backup=makeBackup(s,new Date('2026-01-01'));assert.deepEqual(backupSummary(validateBackup(JSON.stringify(backup))),{sets:1,chars:0,charms:1,plans:1});
+ const backup=makeBackup(s,new Date('2026-01-01'));assert.deepEqual(backupSummary(validateBackup(JSON.stringify(backup))),{sets:1,chars:0,charms:1,plans:1,looks:0});
  const dst=storage();dst.setItem('other-app','keep');dst.setItem('forge-characters','[]');restoreBackup(dst,backup);
  assert.equal(dst.getItem('other-app'),'keep');assert.equal(dst.getItem('forge-characters'),null);for(const k of BACKUP_KEYS){if(backup.data[k]!==null)assert.deepEqual(JSON.parse(dst.getItem('forge-'+k)),backup.data[k])}
  assert.equal(JSON.parse(dst.getItem('forge-saved'))[0].result.items[5].slots,1);

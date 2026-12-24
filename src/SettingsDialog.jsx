@@ -26,7 +26,7 @@ function SettingsAppearance({prefs,onChange}){
 function BackupPanel(){
  const input=useRef(null),[preview,setPreview]=useState(null),[fileName,setFileName]=useState(''),[confirmed,setConfirmed]=useState(false),[status,setStatus]=useState(''),[error,setError]=useState('');
  let snapshot;try{snapshot=makeBackup(localStorage)}catch{}
- const current=snapshot?counts(snapshot):{sets:0,chars:0,charms:0,plans:0};
+ const current=snapshot?counts(snapshot):{sets:0,chars:0,charms:0,plans:0,looks:0};
  function exportFile(){
   try{
    const backup=makeBackup(localStorage);validateBackup(backup);
@@ -44,15 +44,15 @@ function BackupPanel(){
   try{restoreBackup(localStorage,preview);location.reload()}catch(e){setError(e.message);setConfirmed(false)}
  }
  return <div className="settings-stack">
-  <section className="settings-section"><div className="settings-section-title"><Download size={21}/><div><h3>Exportar copia completa</h3><p>Guarda tus sets, talismanes, personajes importados, borrador, restricciones, progreso de farmeo y ajustes en un archivo JSON.</p></div></div>
-   <div className="backup-counts">{[['Sets guardados',current.sets],['Talismanes',current.charms],['Personajes',current.chars],['Planes de farmeo',current.plans]].map(([label,n])=><div key={label}><strong>{n}</strong><small>{label}</small></div>)}</div>
+  <section className="settings-section"><div className="settings-section-title"><Download size={21}/><div><h3>Exportar copia completa</h3><p>Guarda tus sets, talismanes, personajes importados, borrador, restricciones, progreso de farmeo, aspectos y ajustes en un archivo JSON.</p></div></div>
+   <div className="backup-counts">{[['Sets guardados',current.sets],['Talismanes',current.charms],['Personajes',current.chars],['Planes de farmeo',current.plans],['Aspectos',current.looks]].map(([label,n])=><div key={label}><strong>{n}</strong><small>{label}</small></div>)}</div>
    <button className="button primary" onClick={exportFile}><Download size={17}/> Descargar copia de seguridad</button>
    <p className="small muted backup-note"><Info size={15}/> La copia contiene datos de tu inventario y los nombres de tus personajes. No se envía a ningún servidor ni contiene el archivo de partida original.</p>
   </section>
   <section className="settings-section"><div className="settings-section-title"><Upload size={21}/><div><h3>Importar copia</h3><p>Recupera tu espacio de trabajo en este navegador o en otro dispositivo.</p></div></div>
    <input ref={input} type="file" accept=".json,application/json" hidden onChange={e=>{selectFile(e.target.files?.[0]);e.target.value=''}}/>
    <button className="button ghost" onClick={()=>input.current?.click()}><Upload size={17}/> Seleccionar archivo JSON</button>
-   {preview&&<div className="backup-preview"><div className="backup-file"><ShieldCheck size={20}/><div><b translate="no">{fileName}</b><small>Copia válida · versión 1</small></div><button className="icon-btn" aria-label="Cancelar importación" onClick={()=>{setPreview(null);setConfirmed(false)}}><X size={16}/></button></div><div className="backup-counts">{[['Sets guardados',counts(preview).sets],['Talismanes',counts(preview).charms],['Personajes',counts(preview).chars],['Planes de farmeo',counts(preview).plans]].map(([label,n])=><div key={label}><strong>{n}</strong><small>{label}</small></div>)}</div><div className="settings-warning"><AlertTriangle size={18}/><span>Restaurar sustituirá los datos locales de FORGE, incluidos los ajustes. Descarga primero una copia de lo que tienes ahora.</span></div><label className="check"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> Confirmo que quiero reemplazar los datos actuales.</label><button className="button primary" disabled={!confirmed} onClick={restore}><Upload size={17}/> Restaurar copia</button></div>}
+   {preview&&<div className="backup-preview"><div className="backup-file"><ShieldCheck size={20}/><div><b translate="no">{fileName}</b><small>Copia válida · versión 1</small></div><button className="icon-btn" aria-label="Cancelar importación" onClick={()=>{setPreview(null);setConfirmed(false)}}><X size={16}/></button></div><div className="backup-counts">{[['Sets guardados',counts(preview).sets],['Talismanes',counts(preview).charms],['Personajes',counts(preview).chars],['Planes de farmeo',counts(preview).plans],['Aspectos',counts(preview).looks]].map(([label,n])=><div key={label}><strong>{n}</strong><small>{label}</small></div>)}</div><div className="settings-warning"><AlertTriangle size={18}/><span>Restaurar sustituirá los datos locales de FORGE, incluidos los ajustes. Descarga primero una copia de lo que tienes ahora.</span></div><label className="check"><input type="checkbox" checked={confirmed} onChange={e=>setConfirmed(e.target.checked)}/> Confirmo que quiero reemplazar los datos actuales.</label><button className="button primary" disabled={!confirmed} onClick={restore}><Upload size={17}/> Restaurar copia</button></div>}
   </section>
   {status&&<p role="status" className="positive">{status}</p>}{error&&<p role="alert" className="error">{error}</p>}
  </div>;
@@ -63,18 +63,18 @@ function AuditPanel({data}){
  const [report,setReport]=useState(null),[busy,setBusy]=useState(false),[err,setErr]=useState(''),[severity,setSeverity]=useState('error'),[code,setCode]=useState(''),[query,setQuery]=useState(''),[limit,setLimit]=useState(35),[scope,setScope]=useState('sample'),[probes,setProbes]=useState([]),[checking,setChecking]=useState(false);
  const controller=useRef(null),alive=useRef(true);
  useEffect(()=>{alive.current=true;return()=>{alive.current=false;controller.current?.abort()}},[]);
- const scopeName=k=>CLASSES[data.manifest.classes.findIndex(c=>c.key===k)]||({head:'Cabeza',chest:'Pecho',arms:'Brazos',waist:'Cintura',legs:'Piernas',skills:'Habilidades',jewels:'Joyas',bestiary:'Bestiario',materials:'Materiales','material-icons':'Iconos de materiales','monster-icons':'Iconos de monstruos','equipment-icons':'Iconos de equipo',locations:'Mapas y zonas'}[k]||k);
+ const scopeName=k=>CLASSES[data.manifest.classes.findIndex(c=>c.key===k)]||({head:'Cabeza',chest:'Pecho',arms:'Brazos',waist:'Cintura',legs:'Piernas',skills:'Habilidades',jewels:'Joyas',bestiary:'Bestiario',materials:'Materiales','material-icons':'Iconos de materiales','monster-icons':'Iconos de monstruos','equipment-icons':'Iconos de equipo','armor-views':'Vistas de armadura','map-views':'Referencias de mapas',locations:'Mapas y zonas'}[k]||k);
  async function scan(){
   setErr('');setBusy(true);
   try{
-   const [w,t,monsters,materials,reference,loc]=await Promise.all([
+   const [w,t,monsters,materials,reference,loc,armorViews,mapReferences]=await Promise.all([
     Promise.all(data.manifest.classes.map(c=>loadWeapons(c).then(rows=>[c.key,rows]))),
     Promise.all(data.manifest.classes.map(c=>fetchData('farm-weapon-'+c.key).then(rows=>[c.key,rows]))),
     fetchData('bestiary-index'),Promise.all([fetchData('farm-materials'),fetchData('bestiary-items')]).then(([a,b])=>({...b,...a})),
-    fetchData('audit-weapon-reference'),fetchData('farm-reference')
+    fetchData('audit-weapon-reference'),fetchData('farm-reference'),fetchData('armor-views'),fetchData('maps-reference')
    ]);
    if(!alive.current)return;
-   setReport(auditTables({data,weapons:Object.fromEntries(w),trees:Object.fromEntries(t),monsters,materials,reference,locations:loc.locations}));setLimit(35);setProbes([]);
+   setReport(auditTables({data,weapons:Object.fromEntries(w),trees:Object.fromEntries(t),monsters,materials,reference,locations:loc.locations,armorViews,mapReferences}));setLimit(35);setProbes([]);
   }catch(e){if(alive.current)setErr(e.message)}finally{if(alive.current)setBusy(false)}
  }
  async function verify(){
