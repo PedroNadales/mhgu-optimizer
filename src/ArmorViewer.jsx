@@ -7,8 +7,10 @@ import {PARTS} from './data.js';
 import {fetchData} from './data.js';
 import {armorViewReference} from './collection.js';
 import {wrapFrame,frameAngle} from './weapon-views.js';
-export function useArmorViews(){
- const [index,setIndex]=useState(null);useEffect(()=>{let on=true;fetchData('armor-views').then(v=>on&&setIndex(v)).catch(()=>on&&setIndex({}));return()=>{on=false}},[]);return index;
+// Temporarily disabled while the standalone 3D armor viewer is prepared.
+export const ARMOR_PREVIEWS_ENABLED=false;
+export function useArmorViews(enabled=true){
+ const [index,setIndex]=useState(null);useEffect(()=>{if(!enabled)return;let on=true;fetchData('armor-views').then(v=>on&&setIndex(v)).catch(()=>on&&setIndex({}));return()=>{on=false}},[enabled]);return index;
 }
 function Spin({reference,a,part,frame,setFrame,compact=false}){
  const [size,setSize]=useState(null),[failed,setFailed]=useState(false);const drag=useRef(null);
@@ -23,7 +25,7 @@ export function ArmorReference({index,part,a,gender=0,compact=false,frame:extern
  return <div className={'armor-reference '+(compact?'compact':'')}>{reference?<><Spin key={reference.url} {...{a,part,reference,frame,setFrame,compact}}/>{!compact&&<div className="armor-source"><span><Rotate3D size={15}/> Vista del conjunto de origen</span><a className="reference-link" href={reference.page} target="_blank" rel="noreferrer">Kiranico <ExternalLink size={14}/></a></div>}</>:<div className="armor-empty-reference"><GameIcon name={part} rarity={a[7]} size={52}/><span>{index?'Sin referencia visual verificada':'Cargando referencia visual…'}</span>{!compact&&<a href={'https://mhgu.kiranico.com/armor?rare='+a[7]} target="_blank" rel="noreferrer">Consultar catálogo <ExternalLink size={14}/></a>}</div>}</div>
 }
 export function ArmorCatalogViewer({a,part,onAppearance}){
- const index=useArmorViews(),[gender,setGender]=useState(a[9]===1?1:0),[original,setOriginal]=useState(false),[fit,setFit]=useState(null);
+ const index=useArmorViews(ARMOR_PREVIEWS_ENABLED),[gender,setGender]=useState(a[9]===1?1:0),[original,setOriginal]=useState(false),[fit,setFit]=useState(null);
  useEffect(()=>{setGender(a[9]===1?1:0);setOriginal(false);setFit(null)},[a[0],part]);
- return <section className="armor-catalog-view"><div className="armor-catalog-toolbar"><h3>Vista de armadura</h3>{a[9]===2&&<div className="seg"><button className={gender===0?'current':''} onClick={()=>setGender(0)}>Masculino</button><button className={gender===1?'current':''} onClick={()=>setGender(1)}>Femenino</button></div>}</div><div className="armor-catalog-mode"><button className="button ghost" aria-pressed={original} onClick={()=>setOriginal(!original)}>{original?'Ver pieza':'Ver conjunto de origen'}</button></div>{original?<ArmorReference {...{index,a,part,gender}}/>:<OutfitPreview index={index} selected={PARTS.map(p=>p===part?a:null)} gender={gender} fit={fit} onFit={setFit} single/>}<button className="button ghost" onClick={()=>onAppearance(part,a,gender)}>Añadir al transmog</button></section>
+ return <section className="armor-catalog-view"><div className="armor-catalog-toolbar"><h3>{ARMOR_PREVIEWS_ENABLED?'Vista de armadura':'Transmog'}</h3>{a[9]===2&&<div className="seg"><button className={gender===0?'current':''} onClick={()=>setGender(0)}>Masculino</button><button className={gender===1?'current':''} onClick={()=>setGender(1)}>Femenino</button></div>}</div>{ARMOR_PREVIEWS_ENABLED&&<><div className="armor-catalog-mode"><button className="button ghost" aria-pressed={original} onClick={()=>setOriginal(!original)}>{original?'Ver pieza':'Ver conjunto de origen'}</button></div>{original?<ArmorReference {...{index,a,part,gender}}/>:<OutfitPreview index={index} selected={PARTS.map(p=>p===part?a:null)} gender={gender} fit={fit} onFit={setFit} single/>}</>}<button className="button ghost" onClick={()=>onAppearance(part,a,gender)}>Añadir al transmog</button></section>
 }
