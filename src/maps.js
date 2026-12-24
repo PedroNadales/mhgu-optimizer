@@ -8,3 +8,8 @@ export function gatheringRows(all,id,{rank='',method='',material=null,area=null}
 }
 export function mapAreas(ref,all,id){return [...new Set([...(ref?.areas||[]),...(all?.[id]||[]).map(r=>r[2])])].sort((a,b)=>a-b)}
 export function materialAreas(all,id,filter){const result={};for(const r of gatheringRows(all,id,filter)){(result[r[2]]??=new Set()).add(r[0])}return result}
+const overviewBase='https://raw.githubusercontent.com/jestar719/mhgu/fb8878ea2e0ff4c2848d7d9599ceb2f1279700ff/app/src/main/assets/mhxx/images/map/';
+export function mapOverviewUrl(ref){const file=ref?.overview?.file;return typeof file==='string'&&/^[a-z0-9_]+\.gif$/.test(file)?overviewBase+file:null}
+export function mapOverviewPoints(ref,areas){
+ return areas.flatMap(area=>{const xy=ref?.overview?.points?.[area];return Array.isArray(xy)&&xy.length===2&&xy.every(n=>Number.isFinite(n)&&n>=0&&n<=100)?[{area,x:xy[0],y:xy[1]}]:[]});
+}
