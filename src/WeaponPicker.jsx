@@ -1,17 +1,16 @@
 import {localizedElement} from './localized-element.jsx';
-import React,{useEffect,useRef,useState} from 'react';
-import {FolderOpen,Swords} from 'lucide-react';
+import React,{useEffect,useState} from 'react';
+import {Swords} from 'lucide-react';
 import {getLanguage} from './i18n.js';
 import {CLASSES,loadWeapons} from './data.js';
-import {connectArmor} from './armor-session.js';
+import {ArmorFolderControl} from './ArmorFolderControl.jsx';
 import refs from './weapon-views-index.json' with {type:'json'};
 
 export function weaponModel(weapon){
  return refs.classes[weapon?.type]?.[weapon?.id]?.[1]||'';
 }
 export function WeaponPicker({classes,weapon,onWeapon,files,gallery=false}){
- const picker=useRef(null);
- const [error,setError]=useState(false),[rows,setRows]=useState(null);
+ const [rows,setRows]=useState(null);
  const available=Array.from(files.keys()).some(k=>k.startsWith('weapon:'));
  const active=classes.find(c=>c.key===weapon?.type)??classes.find(c=>c.key==='charge_blade');
  useEffect(()=>{
@@ -26,19 +25,12 @@ export function WeaponPicker({classes,weapon,onWeapon,files,gallery=false}){
   }).catch(()=>{if(live)setRows([])});
   return()=>{live=false};
  },[active,available]);
- function choose(e){
-  const list=e.target.files;
-  if(list?.length)setError(!connectArmor(list,true));
-  e.target.value='';
- }
  if(gallery&&!available)return null;
  return <div className="forge-weapon">
-  {!gallery&&<input hidden ref={picker} type="file" multiple webkitdirectory="" onChange={choose}/>}
   <div className="forge-3d-info"><strong><Swords size={16}/> Arma visual</strong>
-   {!gallery&&<button className="text-button" onClick={()=>picker.current.click()}><FolderOpen size={15}/>{available?'Cambiar carpeta de armas':'Conectar armas'}</button>}
+   {!gallery&&<ArmorFolderControl kind="weapons" connected={available}/>}
   </div>
   {!available&&<code translate="no">romfs/nativeNX/arc/weapon</code>}
-  {error&&<p role="alert">Selecciona la carpeta weapon que contiene w00, w01 y las demás clases.</p>}
   {available&&<>
    <div className="forge-weapon-fields">
     <select aria-label="Clase de arma" value={active.key} onChange={e=>onWeapon({type:e.target.value,id:0})}>

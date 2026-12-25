@@ -1,13 +1,15 @@
 import {localizedElement} from './localized-element.jsx';
 import React,{useEffect,useRef,useState} from 'react';
-import {Box,FolderOpen,RotateCcw,Minus,Plus,ChevronLeft,ChevronRight,Sun,Unplug,Maximize2,Minimize2} from 'lucide-react';
+import {Box,RotateCcw,Minus,Plus,ChevronLeft,ChevronRight,Sun,Unplug,Maximize2,Minimize2} from 'lucide-react';
 import {PARTS,PART_NAMES,fetchData} from './data.js';
 import {WeaponPicker,weaponModel} from './WeaponPicker.jsx';
 import {pieceKey,invisiblePiece} from './armor-arc.js';
-import {connectArmor,readPiece,useArmorFiles} from './armor-session.js';
+import {folderConnections,readPiece,useArmorFiles,useArmorFolders} from './armor-session.js';
+import {ArmorFolderControl} from './ArmorFolderControl.jsx';
+import {supportsFolders} from './armor-folders.js';
 import './armor-3d.css';
-const Turntable=React.lazy(()=>import('./Turntable.jsx'));
-const studio=new URLSearchParams(location.search).get('estudio')==='1';
+const Turntable=import.meta.env.DEV?React.lazy(()=>import('./Turntable.jsx')):null;
+const studio=import.meta.env.DEV&&new URLSearchParams(location.search).get('estudio')==='1';
 
 export function useArmorViews(){
  const [index,setIndex]=useState(null);
@@ -73,8 +75,8 @@ function Stage({models,gender,solo,single}){
 }
 
 export function Armor3D({index,selected,gender,single=false,weapon,onWeapon,classes}){
- const files=useArmorFiles(),picker=useRef(null);
- const [error,setError]=useState(''),[result,setResult]=useState(null);
+ const files=useArmorFiles(),folders=useArmorFolders();
+ const [result,setResult]=useState(null);
  const [face,setFace]=useState(true);
  const [soloWeapon,setSoloWeapon]=useState(false);
  const modelKey=weaponModel(weapon);
@@ -110,26 +112,22 @@ export function Armor3D({index,selected,gender,single=false,weapon,onWeapon,clas
   return()=>{live=false};
  },[signature,files,index,count]);
  const current=result?.signature===signature&&result?.files===files?result:null;
- function choose(e){
-  const list=e.target.files;
-  if(list?.length)setError(connectArmor(list)?'':'No se encontraron piezas. Selecciona la carpeta com que contiene m y f.');
-  e.target.value='';
- }
  const connected=files.size>0;
+ const armorConnected=[...files.keys()].some(k=>!k.startsWith('weapon:')&&!k.endsWith(':face'));
+ const canDisconnect=connected||Object.values(folders).some(f=>f.remembered||f.phase==='loading');
  const shown=current||(result?.files===files?result:null);
  return <section className="forge-3d">
   <div className="forge-3d-title"><Box size={18}/><h3>Visor 3D</h3>
-   {connected&&<button className="icon-btn" title="Desconectar carpeta" aria-label="Desconectar carpeta" onClick={()=>{connectArmor([]);setError('')}}><Unplug size={15}/></button>}
+   {canDisconnect&&<button className="icon-btn" title="Desconectar y olvidar carpetas" aria-label="Desconectar y olvidar carpetas" onClick={()=>folderConnections.clear()}><Unplug size={15}/></button>}
   </div>
-  {!single&&(studio||(!connected&&__FORGE_GALLERY__))&&<React.Suspense fallback={<small>Cargando…</small>}>
+  {!single&&studio&&<React.Suspense fallback={<small>Cargando…</small>}>
    <Turntable {...{files,keys,weapon,classes,onWeapon,studio}}/>
   </React.Suspense>}
-  <input hidden ref={picker} type="file" multiple webkitdirectory="" onChange={choose}/>
   {!connected?<div className="forge-connect">
-   {__FORGE_GALLERY__&&!single?<p>Opcional · Conecta tus archivos para usar el 3D libre.</p>:<p>Selecciona la carpeta de armaduras de MHGU en tu dispositivo.</p>}
+   <p>Selecciona la carpeta de armaduras de MHGU en tu dispositivo.</p>
    <code translate="no">romfs/nativeNX/arc/player/com</code>
-   <button className="button primary" onClick={()=>picker.current.click()}><FolderOpen size={16}/> Elegir carpeta</button>
-   <small>Los archivos se leen en esta pestaña. Al recargar tendrás que volver a elegir la carpeta.</small>
+   <ArmorFolderControl kind="armor" connected={false} primary/>
+   <small>{supportsFolders()?'FORGE puede recordar tus carpetas. Los archivos permanecen en tu dispositivo.':'Los archivos se leen en esta pestaña. Al recargar tendrás que volver a elegir la carpeta.'}</small>
   </div>:<>
    {!index?<p>Cargando…</p>:!index.parts?<p>No se pudo cargar el índice de armaduras.</p>:!count?<p>Elige una pieza para verla en 3D.</p>:<>
     {shown?.models.length>0&&<Stage models={shown.models} gender={shown.gender} solo={shown.solo} single={single}/>}
@@ -139,18 +137,18 @@ export function Armor3D({index,selected,gender,single=false,weapon,onWeapon,clas
     {current?.faceMissing&&<p>No se encontró la cara base.</p>}
    </>}
    <div className="forge-3d-info">
-    <button className="text-button" onClick={()=>picker.current.click()}><FolderOpen size={15}/> Cambiar carpeta</button>
+    <ArmorFolderControl kind="armor" connected={armorConnected}/>
     {!single&&keys[0]&&<label className="check"><input type="checkbox" checked={face} onChange={e=>setFace(e.target.checked)}/> Cara base</label>}
    </div>
    {!!current?.models.length&&<small>Arrastra para girar y usa dos dedos o la rueda para acercar.</small>}
-   {!single&&<WeaponPicker classes={classes} files={files} weapon={weapon} onWeapon={w=>{setSoloWeapon(false);onWeapon(w)}}/>}
+
    {armed&&keys.some(k=>k&&k!=='zero')&&<div className="seg">
     <button className={!solo?'current':''} aria-pressed={!solo} onClick={()=>setSoloWeapon(false)}>Conjunto</button>
     <button className={solo?'current':''} aria-pressed={solo} onClick={()=>setSoloWeapon(true)}>Solo arma</button>
    </div>}
    {modelKey&&!armed&&[...files.keys()].some(k=>k.startsWith('weapon:'))&&<p role="status">Falta el archivo local del arma.</p>}
   </>}
-  {error&&<p role="alert">{error}</p>}
+  {!single&&<WeaponPicker classes={classes} files={files} weapon={weapon} onWeapon={w=>{setSoloWeapon(false);onWeapon(w)}}/>}
  </section>
 }
 

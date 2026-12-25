@@ -1153,5 +1153,14 @@
   "Sin vista en esta galería": "No preview in this gallery",
   "Archivos omitidos": "Skipped files",
   "Opcional · Conecta tus archivos para usar el 3D libre.": "Optional · Connect your files for free 3D rotation.",
-  "Detener": "Stop"
+  "Detener": "Stop",
+  "Desconectar y olvidar carpetas": "Disconnect and forget folders",
+  "FORGE puede recordar tus carpetas. Los archivos permanecen en tu dispositivo.": "FORGE can remember your folders. Files stay on your device.",
+  "Reconectar carpeta": "Reconnect folder",
+  "Leyendo carpeta…": "Reading folder…",
+  "Elegir otra carpeta": "Choose another folder",
+  "Usar solo en esta sesión": "Use for this session only",
+  "Carpeta recordada": "Folder remembered",
+  "No se pudo acceder a la carpeta. Comprueba los permisos o elige otra.": "Could not access the folder. Check permissions or choose another folder.",
+  "No se pudo guardar o borrar el permiso en este navegador.": "Could not save or remove the permission in this browser."
 }

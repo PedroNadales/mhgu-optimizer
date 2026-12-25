@@ -48,3 +48,9 @@
 .forge-spin-art span,.forge-spin-art p{position:absolute;background:#12131ddd;color:#eee;font-size:12px;padding:6px 9px;border-radius:6px;top:10px;left:10px}
 .forge-spin-art span{right:10px;left:auto}
 .forge-spin button:disabled{opacity:.4}
+.forge-folder-control{display:grid;min-width:0;gap:4px;justify-items:start}
+.forge-folder-actions{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+.forge-folder-fallback{font-size:11.5px}
+.forge-folder-control small{font-size:11px}
+.forge-connect .forge-folder-control{width:100%}
+@media(max-width:600px){.forge-connect .forge-folder-actions{width:100%}.forge-connect .forge-folder-actions .primary{width:100%}}
